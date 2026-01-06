@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Opatix - Admin & Dashboard Template</title>
+ 
+
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+
+    <!-- App css -->
+    <link href="/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/theme.min.css" rel="stylesheet" type="text/css" />
+    <style>
+        .viewUserId{
+            cursor: pointer;text-decoration: underline;
+        } 
+        .viewID{
+            cursor: pointer;text-decoration: underline;
+        }
+    </style>
+    <!-- jQuery  -->
+    <script src="/assets/js/jquery.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Begin page -->
+    <div id="layout-wrapper">
+
+        <!-- ========== Left Sidebar Start ========== -->
+        <div class="vertical-menu">
+
+            <div data-simplebar class="h-100">
+
+                <div class="navbar-brand-box">
+                    <a href="index.html" class="logo">
+                        <img src="assets/images/logo-dark.png" />
+                    </a>
+                </div>
+
+                <!--- Sidemenu -->
+                <?php  include_once("menu.html"); ?>
+                <!-- Sidebar -->
+            </div>
+        </div>
+        <!-- Left Sidebar End -->
+
+        <?php include_once("header.html"); ?>
+
+
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="main-content">
+
+            <div class="page-content">
+                <div class="container-fluid">
+
+                    <!-- start page title -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="page-title-box d-flex align-items-center justify-content-between">
+                                <h4 class="mb-0 font-size-18">会员钱包地址</h4>
+
+                                <div class="page-title-right">
+                                    <ol class="breadcrumb m-0">
+                                        <li class="breadcrumb-item"><a href="javascript: void(0);">会员钱包地址</a></li>
+                                     </ol>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>     
+                    <!-- end page title -->
+
+                   
+                    <!-- end row -->
+
+                
+                    <!-- end row -->
+
+                    <div class="row">
+                    
+                        <!-- end col -->
+ 
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h4 class="card-title">会员列表 </h4> 
+
+                                    <form action="/index.php"  method="get" id="f">
+                                        <input type="hidden" name="c" value="transaction" />
+                                        <input type="hidden" name="a" value="lever" /> 
+
+                                        <div class="form-row align-items-center">
+                                            
+
+
+                                            <div class="col-auto">
+                                                <label class="sr-only" for="inlineFormInputGroup">Username</label>
+                                                <div class="input-group mb-2">
+                                                    <div class="input-group-prepend">
+                                                        <div class="input-group-text">会员账号</div>
+                                                    </div>
+                                                    <input type="text" class="form-control" id="username" name="username" placeholder="会员账号">
+                                                </div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <label class="sr-only" for="inlineFormInputGroup">Username</label>
+                                                <div class="input-group mb-2">
+                                                    <div class="input-group-prepend">
+                                                        <div class="input-group-text">币种</div>
+                                                    </div>
+                                                    <select name="status" >
+                                                        <option value="">不限</option>
+                                                        <option value="0">挂单中</option>
+                                                        <option value="1">交易中</option>
+                                                        <option value="2">平仓中</option>
+                                                        <option value="3">已平仓</option>
+                                                        <option value="4">已撤单</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                             
+                                            <div class="col-auto">
+                                                <label class="sr-only" for="inlineFormInputGroup">Username</label>
+                                                <div class="input-group mb-2">
+                                                    <div class="input-group-prepend">
+                                                        <div class="input-group-text">地址</div>
+                                                    </div>
+                                                    <input type="text" name="start_time" value="<?=$start_time?>" class="form-control"  placeholder="开始时间">
+                                                </div>
+                                            </div>
+
+                                            <div class="col-auto">
+                                                <button type="submit"    class="btn btn-primary mb-2 waves-effect waves-light">搜索</button>
+
+                                                
+                                            </div>
+                                        </div>
+                                    </form>
+                                    <p class="card-subtitle mb-4" style="margin-top: 10px;">  最高管理员权限可以修改地址 </p>
+
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered mb-0">
+                                            <thead>
+                                                <tr>
+                                                    <th> </th>
+                                                    <th  colspan="4" align="center"> </th>
+                                                    <th  colspan="2" align="center">法币</th>
+                                                    <th  colspan="2"align="center">杠杆</th>
+                                                    <th  colspan="2" align="center">闪兑</th>
+                                                    <th    align="center"></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td  class='title' scope="row" align="center">ID</td>
+                                                    <td  class='title'>用户账号</td>
+                                                    <td  class='title'>次数</td>
+                                                    <td  class='title'>币种</td>
+                                                    <td  class='title'>地址</td>
+                                                    <td  class='title'> 余额</td>
+                                                    <td  class='title'> 冻结</td>
+                                                    <td  class='title'> 余额</td>
+                                                    <td  class='title'> 冻结</td>
+                                                    <td  class='title'> 余额</td> 
+                                                    <td  class='title'> 冻结</td> 
+
+                                                    <td  class='title'>  操作</td> 
+
+                                                </tr>
+                                                <?php if($lists):?>
+                                                   <?php foreach($lists as $k =>$v):?>
+                                                <tr>
+                                                    <td  ><?=$v['date']?></td>
+                                                    <td> </td>
+                                                    <td> </td>
+                                                    <td> </td>
+                                                    <td> </td>
+                                                    <td> </td>
+                                                    <td> </td>
+                                                    <td> </td>
+                                                    <td> </td>
+                                                    <td> </td> 
+                                                    <td> </td>
+                                                    <td> </td> 
+                                                </tr>
+                                                   <?php endforeach;?>
+                                                <?php endif;?>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <!-- end card-body-->
+                            </div>
+                            <!-- end card -->
+                      
+                        </div>     
+                        <!-- end col -->
+                    </div>
+                    <!-- end row -->
+                    <div style="float: right" id="p"> 
+                    <div class="btn-group" >
+
+                        <button type="button" class="btn btn-outline-secondary waves-effect waves-light">1</button>
+                        <button type="button" class="btn btn-outline-secondary waves-effect waves-light">2</button>
+
+                        <div class="btn-group" role="group">
+                            <button id="btnGroupDrop1" type="button" class="btn btn-outline-secondary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                每页显示数 <i class="mdi mdi-chevron-down"></i>
+                            </button>
+                            <div class="dropdown-menu" aria-labelledby="btnGroupDrop1">
+                                <a class="dropdown-item" href="#">50</a>
+                                <a class="dropdown-item" href="#">100</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                   
+                    <!-- end row -->
+
+                 
+
+
+                </div> <!-- container-fluid -->
+            </div>
+            <!-- End Page-content -->
+            <?php include("footer.html");?>
+
+
+        </div>
+        <!-- end main content-->
+
+    </div>
+    <!-- END layout-wrapper -->
+
+    <!-- Overlay-->
+    <div class="menu-overlay"></div>
+
+
+    <script src="/assets/js/bootstrap.bundle.min.js"></script>
+    <script src="/assets/js/metismenu.min.js"></script>
+    <script src="/assets/js/waves.js"></script>
+    <script src="/assets/js/simplebar.min.js"></script>
+    <script src="assets/js/layer/layer.js"></script>
+
+    <!-- App js -->
+    <script src="assets/js/theme.js"></script>
+
+    <script>
+        $(function () {
+            $(".viewID").click(function () {
+                var id = $(this).attr('attr');
+                //view 
+                layer.open({
+  type: 2,
+  title: '交易单详情',
+  shadeClose: true,
+  shade: false,
+  maxmin: true, //开启最大化最小化按钮
+  area: ['893px', '600px'],
+  content: 'index.php?c=transaction&a=viewLever&tid='+id
+});
+            });
+            $(".viewUserId").click(function () {
+                var id = $(this).attr('attr');
+                //view 
+                layer.open({
+  type: 2,
+  title: '用户详细',
+  shadeClose: true,
+  shade: false,
+  maxmin: true, //开启最大化最小化按钮
+  area: ['1000px', '600px'],
+  content: 'index.php?c=users&a=viewUser&uid='+id
+});
+            }); 
+            
+ 
+        })
+    </script>
+
+</body>
+
+</html>

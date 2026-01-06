@@ -1,0 +1,112 @@
+<div id="sidebar-menu">
+                    <!-- Left Menu Start -->
+                    <ul class="metismenu list-unstyled" id="side-menu">
+                        <li class="menu-title">Menu</li>
+
+                        <li>
+                            <a href="index.php" class="waves-effect"><i class='bx bx-home-smile'></i>  <span><?php echo $language['Dashboard']?> </span></a>
+                        </li>
+
+                        <li  <?php if($curMenu =='currency'):?> class='mm-active'  <?php endif; ?> >
+                            <a href="javascript: void(0);" class="has-arrow waves-effect"><i class="bx bx-map-alt "></i><span><?php echo $language['currencyManage']?></span></a>
+                            <ul class="sub-menu" aria-expanded="false">
+                                <li><a href="/index.php?c=currency&a=category" <?php if($curAction =='category'):?> class='active' <?php endif; ?>><?php echo $language['currencyList']?></a></li>
+                                <li><a href="/index.php?c=currency&a=addCurrency" <?php if($curAction =='addCurrency'):?> class='active' <?php endif; ?> ><?php echo $language['addCurrency']?></a></li>
+                            </ul>
+                        </li>
+						
+
+
+                        <li <?php if($curMenu =='trans'):?> class='mm-active'  <?php endif; ?> >
+                            <a href="javascript: void(0);" class="has-arrow waves-effect"><i class="bx bx-doughnut-chart"></i><span>交易管理</span></a>
+                            <ul class="sub-menu" aria-expanded="false">
+                                <li><a href="/index.php?c=transaction&a=lever"  <?php if($curAction =='lever'):?> class='active' <?php endif; ?>>杠杆交易</a></li>
+                                <li><a href="/index.php?c=transaction&a=legal" <?php if($curAction =='legal'):?> class='active' <?php endif; ?>>币币交易</a></li>
+                                <li><a href="/index.php?c=transaction&a=micro"   <?php if($curAction =='micro'):?> class='active' <?php endif; ?>>秒合约交易</a></li>
+                                <li><a href="/index.php?c=pin&a=lever_pin"  <?php if($curAction =='lever_pin'):?> class='active' <?php endif; ?>>插针管理</a></li>
+                                <li><a href="/index.php?c=transaction&a=pledge"  <?php if($curAction =='pledge'):?> class='active' <?php endif; ?>>质押订单</a></li>
+                                <li><a href="/index.php?c=transaction&a=pledgeConfig" <?php if($curAction =='pledgeconfig'):?> class='active' <?php endif; ?>>质押配置</a></li>
+                            </ul>
+                        </li>
+
+                        <li  <?php if($curMenu =='users'):?> class='mm-active'  <?php endif; ?>>
+                            <a href="javascript: void(0);" class="has-arrow waves-effect"><i class="bx  bx-user-circle "></i><span>用户管理</span></a>
+                            <ul class="sub-menu" aria-expanded="false">
+                                <li><a href="/index.php?c=users&a=userList"  <?php if($curAction =='lists'):?> class='active' <?php endif; ?>>用户列表</a></li>
+                                <li><a href="/index.php?c=users&a=userReal"  <?php if($curAction =='userReal'):?> class='active' <?php endif; ?>>实名认证</a></li>
+                                <li><a href="/index.php?c=users&a=accountChange" <?php if($curAction =='accountChange'):?> class='active' <?php endif; ?>>账变记录</a></li>
+                                <li><a href="/index.php?c=users&a=userLogs" <?php if($curAction =='userLogs'):?> class='active' <?php endif; ?>>用户日志</a></li>
+                                <li><a href="/index.php?c=users&a=hazard" <?php if($curAction =='hazard'):?> class='active' <?php endif; ?>>用户风险率汇总</a></li>
+                            </ul>
+                        </li>
+
+                        <li  <?php if($curMenu =='fin'):?> class='mm-active'  <?php endif; ?>>
+                            <a href="javascript: void(0);" class="waves-effect"><i class="bx   bx-layout"></i> <span class="badge badge-pill badge-primary float-right">3</span>  <span class="badge badge-pill badge-soft-danger float-right" alt="存币">6</span><span>财务管理</span></a>
+                            <ul class="sub-menu" aria-expanded="false">
+                                <li><a href="/index.php?c=fin&a=change"  <?php if($curAction =='change'):?> class='active' <?php endif; ?>>充币记录</a></li>
+                                <li><a href="/index.php?c=fin&a=withdraw"  <?php if($curAction =='withdraw'):?> class='active' <?php endif; ?>>提币列表</a></li>
+                                <!-- <li><a href="forms-plugins.html">钱包</a></li> -->
+                                <li><a href="/index.php?c=fin&a=pays"  <?php if($curAction =='pays'):?> class='active' <?php endif; ?>>充值方式管理</a></li>
+                                <li><a href="/index.php?c=fin&a=externalPaySetting"  <?php if($curAction =='externalPaySetting'):?> class='active' <?php endif; ?>>三方设置</a></li>
+                                <li><a href="/index.php?c=fin&a=dafu"  <?php if($curAction =='dafu'):?> class='active' <?php endif; ?>>代付设置</a></li>
+
+                            </ul>
+                        </li>
+
+
+                        <li  <?php if($curMenu =='reports'):?> class='mm-active'  <?php endif; ?>>
+                            <a href="javascript: void(0);" class="has-arrow waves-effect"><i class="bx bx-share-alt"></i><span>报表</span></a>
+                            <ul class="sub-menu" aria-expanded="false">
+                                <li><a href="/index.php?c=reports&a=index"   <?php if($curAction =='monthly'):?> class='active' <?php endif; ?>>统计概况</a></li>
+                                <li><a href="/index.php?c=reports&a=days"  <?php if($curAction =='days'):?> class='active' <?php endif; ?>>日报表</a></li>
+
+                            </ul>
+                        </li>
+
+                        
+                        <li <?php if($curMenu =='proxys'):?> class='mm-active'  <?php endif; ?>>
+                            <a href="javascript: void(0);" class="has-arrow waves-effect"><i class="bx bxs-user-detail"></i><span>代理管理</span></a>
+                            <ul class="sub-menu" aria-expanded="false">
+                                <li><a href="/index.php?c=proxys&a=proxy_list"   <?php if($curAction =='proxy_list'):?> class='active' <?php endif; ?>>代理列表</a></li>
+                                <li><a href="/index.php?c=proxys&a=add_proxy"  <?php if($curAction =='add_proxy'):?> class='active' <?php endif; ?>>新开代理</a></li>  
+                                <!-- <li><a href="/index.php?c=proxys&a=proxy_repost"  <?php if($curAction =='proxy_repost'):?> class='active' <?php endif; ?>>代理报表</a></li> -->
+                            </ul>
+                        </li>
+                       
+
+                        <li  <?php if($curMenu =='platform'):?> class='mm-active'  <?php endif; ?>>
+                            <a href="javascript: void(0);" class="has-arrow waves-effect"><i class="bx bx-map-alt"></i><span>平台运营</span></a>
+                            <ul class="sub-menu" aria-expanded="false">
+                                <li><a href="/index.php?c=admins&a=adminList"   <?php if($curAction =='adminList'):?> class='active' <?php endif; ?>>管理员列表</a></li>
+                                <li><a href="/index.php?c=admins&a=permissions"   <?php if($curAction =='permissions'):?> class='active' <?php endif; ?>>权限配置</a></li>
+                                <li><a href="/index.php?c=platform&a=article"   <?php if($curAction =='article'):?> class='active' <?php endif; ?>>站内文章</a></li>
+
+                                <li><a href="/index.php?c=platform&a=grab"   <?php if($curAction =='grab'):?> class='active' <?php endif; ?>> 新闻数据列表</a></li>
+
+                                <li><a href="/index.php?c=platform&a=feedback"    <?php if($curAction =='feedback'):?> class='active' <?php endif; ?>>用户反馈</a></li>
+                                <li><a href="/index.php?c=admins&a=adminLogs"   <?php if($curAction =='adminLogs'):?> class='active' <?php endif; ?>>后台日志</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="/index.php?c=users&a=wallet"  class="waves-effect  <?php if($curAction =='wallet'):?> active  <?php endif; ?> "><i class="bx bxs-eraser"></i><span>钱包</span></a></li>
+
+                        <li><a href="/index.php?c=platform&a=setting" class="waves-effect <?php if($curAction =='setting'):?> active  <?php endif; ?>"><i class="bx bx-cookie"></i><span>系统设置</span></a></li>
+
+                        <li class="menu-title">快捷操作</li>
+                        <li>
+                            <a href="/index.php?c=fin&a=manual" class="has-arrow waves-effect <?php if($curAction =='manual'):?> active  <?php endif; ?>"><i class="bx bx-file"></i><span>手工上/下币</span></a>
+                            
+
+                        </li>
+                        <!--
+                        <li><a href="calendar.html" class="waves-effect"><i class="bx bx-calendar"></i><span>Calendar</span></a></li>
+                        <li>
+                            <a href="javascript: void(0);" class="has-arrow waves-effect"><i class="bx bx-map-alt"></i><span>Maps</span></a>
+                            <ul class="sub-menu" aria-expanded="false">
+                                <li><a href="maps-google.html">Google Maps</a></li>
+                                <li><a href="maps-vector.html">Vector Maps</a></li>
+                            </ul>
+                        </li>
+                        -->
+                        <li><a href="/index.php?c=platform&a=cctv" class=" waves-effect <?php if($curAction =='ccty'):?> active  <?php endif; ?>"><i class="bx bx-aperture"></i><span>平台监控</span></a></li>
+                    </ul>
+                </div>

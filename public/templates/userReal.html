@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Opatix - Admin & Dashboard Template</title>
+ 
+
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+
+    <!-- App css -->
+    <link href="/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/theme.min.css" rel="stylesheet" type="text/css" />
+    <style>
+        .viewUserId{
+            cursor: pointer;text-decoration: underline;
+        } 
+        .viewID{
+            cursor: pointer;text-decoration: underline;
+        }
+    </style>
+
+    <!-- jQuery  -->
+    <script src="/assets/js/jquery.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Begin page -->
+    <div id="layout-wrapper">
+
+        <!-- ========== Left Sidebar Start ========== -->
+        <div class="vertical-menu">
+
+            <div data-simplebar class="h-100">
+
+                <div class="navbar-brand-box">
+                    <a href="index.html" class="logo">
+                        <img src="assets/images/logo-dark.png" />
+                    </a>
+                </div>
+
+                <!--- Sidemenu -->
+                <?php  include_once("menu.html"); ?>
+                <!-- Sidebar -->
+            </div>
+        </div>
+        <!-- Left Sidebar End -->
+
+        <?php include_once("header.html"); ?>
+
+
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="main-content">
+
+            <div class="page-content">
+                <div class="container-fluid">
+
+                    <!-- start page title -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="page-title-box d-flex align-items-center justify-content-between">
+                                <h4 class="mb-0 font-size-18">认证用户列表</h4>
+
+                                <div class="page-title-right">
+                                    <ol class="breadcrumb m-0">
+                                        <li class="breadcrumb-item"><a href="javascript: void(0);">会员管理</a></li>
+                                        <li class="breadcrumb-item active">认证用户列表</li>
+                                    </ol>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>     
+                    <!-- end page title -->
+
+                   
+                    <!-- end row -->
+
+                
+                    <!-- end row -->
+
+                    <div class="row">
+                    
+                        <!-- end col -->
+ 
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h4 class="card-title">认证会员列表 </h4> 
+
+                                    <form action="/index.php"  method="get" id="f">
+                                        <input type="hidden" name="c" value="users" />
+                                        <input type="hidden" name="a" value="userReal" /> 
+
+                                        <div class="form-row align-items-center">
+                                            
+
+
+                                            <div class="col-auto">
+                                                <label class="sr-only" for="inlineFormInputGroup">Username</label>
+                                                <div class="input-group mb-2">
+                                                    <div class="input-group-prepend">
+                                                        <div class="input-group-text">用户账号</div>
+                                                    </div>
+                                                    <input type="text" class="form-control" id="username" name="username" placeholder="用户账号或真名">
+                                                </div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <label class="sr-only" for="inlineFormInputGroup">Username</label>
+                                                <div class="input-group mb-2">
+                                                    <div class="input-group-prepend">
+                                                        <div class="input-group-text">状态</div>
+                                                    </div>
+                                                    <select name="status" >
+                                                        <option value="">不限</option>
+                                                        <option value="0">未审核</option>
+                                                        <option value="1">审核通过</option> 
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                             
+                                           
+                                            <div class="col-auto">
+                                                <button type="submit"    class="btn btn-primary mb-2 waves-effect waves-light">搜索</button>
+ 
+                                            </div>
+                                        </div>
+                                    </form>
+ 
+                                    <div class="table-responsive">
+                                        <table class="table table-hover mb-0">
+                                            <thead class="thead-light">
+                                                <tr>
+                                                    <th>会员ID</th>
+                                                    <th>账号</th>
+                                                    <th>真名</th>
+                                                    <th>认证时间</th> 
+                                                    <th>审核状态</th> 
+                                                    <th>操作</th> 
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <?php if($lists):?>
+                                                  <?php foreach($lists as $k =>$v):?> 
+                                                <tr>
+                                                    <th scope="row" class="viewID" attr="<?=$v['id']?>"> <?=$v['user_id']?></th>
+                                                    <td class="viewUserId"      attr="<?=$v['user_id']?>"><?=$v['account_number']?></td>
+                                                    <td><?=$v['name']?></td>
+                                                     <td>
+                                                        <?php echo date("Y-m-d H:i:s",$v['create_time']); ?>
+                                                    </td> 
+                                                    <td>
+                                                        <?php if($v['review_status'] =='1'):?>
+                                                         未审核
+                                                        <?php elseif($v['review_status'] =='2') :?>
+                                                        <span class="badge badge-success">已审核</span>
+                                                        <?php endif;?>
+                                                    </td> 
+                                                    <td>
+                                                        <input class="  btn btn-warning   waves-effect waves-light btn-sm "       attr="<?=$v['id']?>"  type="button" value="查看">
+                                                        <input class="btn btn-danger   waves-effect waves-light btn-sm islock" onclick="location.href='/index.php?c=users&a=editUser&id=<?=$v['id']?>'" type="button" value="删除">
+
+                                                        <?php if($v['review_status'] =='2'):?>
+                                                        
+                                                       <?php endif;?>
+
+                                                    </td>
+                                                </tr> 
+                                                  <?php endforeach;?>
+                                                <?php endif;?>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <!-- end card-body-->
+                            </div>
+                            <!-- end card -->
+                      
+                        </div>     
+                        <!-- end col -->
+                    </div>
+                    <!-- end row -->
+                    <div style="float: right" id="p"> 
+                        <?php echo $page;?>
+                </div>
+                   
+                    <!-- end row -->
+
+                 
+
+
+                </div> <!-- container-fluid -->
+            </div>
+            <!-- End Page-content -->
+            <?php include("footer.html");?>
+
+
+        </div>
+        <!-- end main content-->
+
+    </div>
+    <!-- END layout-wrapper -->
+
+    <!-- Overlay-->
+    <div class="menu-overlay"></div>
+
+
+    <script src="/assets/js/bootstrap.bundle.min.js"></script>
+    <script src="/assets/js/metismenu.min.js"></script>
+    <script src="/assets/js/waves.js"></script>
+    <script src="/assets/js/simplebar.min.js"></script>
+    <script src="assets/js/layer/layer.js"></script>
+
+    <!-- App js -->
+    <script src="assets/js/theme.js"></script>
+
+    <script>
+        $(function () {
+            $(".viewID").click(function () {
+                var id = $(this).attr('attr');
+                //view 
+                layer.open({
+  type: 2,
+  title: '交易单详情',
+  shadeClose: true,
+  shade: false,
+  maxmin: true, //开启最大化最小化按钮
+  area: ['893px', '600px'],
+  content: 'index.php?c=transaction&a=viewLever&tid='+id
+});
+            });
+            $(".viewUserId").click(function () {
+                var id = $(this).attr('attr');
+                //view 
+                layer.open({
+  type: 2,
+  title: '用户详细',
+  shadeClose: true,
+  shade: false,
+  maxmin: true, //开启最大化最小化按钮
+  area: ['1000px', '600px'],
+  content: 'index.php?c=users&a=viewUser&uid='+id
+});
+            }); 
+            
+ 
+        })
+    </script>
+
+</body>
+
+</html>

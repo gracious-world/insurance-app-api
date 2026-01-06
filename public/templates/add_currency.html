@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Develop  Lucky Technology  INC. </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
+    <meta content="MyraStudio" name="author" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+
+    <!-- App css -->
+    <link href="/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/theme.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- jQuery  -->
+    <script src="/assets/js/jquery.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Begin page -->
+    <div id="layout-wrapper">
+
+        <!-- ========== Left Sidebar Start ========== -->
+        <div class="vertical-menu">
+
+            <div data-simplebar class="h-100">
+
+                <div class="navbar-brand-box">
+                    <a href="index.html" class="logo">
+                        <img src="assets/images/logo-dark.png" />
+                    </a>
+                </div>
+
+                <!--- Sidemenu -->
+                <?php  include_once("menu.html"); ?>
+
+                <!-- Sidebar -->
+            </div>
+        </div>
+        <!-- Left Sidebar End -->
+
+        <?php include_once("header.html"); ?>
+ 
+
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="main-content">
+
+            <div class="page-content">
+                <div class="container-fluid">
+
+                    <!-- start page title -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="page-title-box d-flex align-items-center justify-content-between">
+                                <h4 class="mb-0 font-size-18">添加新币种</h4>
+
+                                <div class="page-title-right">
+                                    <ol class="breadcrumb m-0">
+                                        <li class="breadcrumb-item"><a href="javascript: void(0);">币种管理</a></li>
+                                        <li class="breadcrumb-item active">币种添加新币种</li>
+                                    </ol>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>     
+                    <!-- end page title -->
+
+                    <div class="row">
+                        <div class="col-xl-6">
+                             <div class="card">
+                                <div class="card-body">
+                                    <h4 class="card-title">基础参数 </h4>
+                                    <p class="card-subtitle mb-4">  非必要不要随便修改  </p>
+
+                                    <form>
+                                        <div class="form-group">
+                                            <label for="simpleinput">币种名称</label>
+                                            <input type="text" id="simpleinput" class="form-control" placeholder="请确保在交易所中该币种名称是惟一的">
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="example-password">排序</label>
+                                            <input type="text" id="example-password" class="form-control" value="password">
+                                        </div>
+                                                
+                                        <div class="form-group">
+                                            <label for="exampleFormControlInput1">价值</label>
+                                            <input type="email" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com">
+                                        </div> 
+                                        
+                                                
+                                        <div class="form-group">
+                                            <label for="exampleFormControlInput1">折合人民币比例</label>
+                                            <input type="email" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com">
+                                        </div>
+                                        <div class="form-group">
+                                           
+                                        <div class="mt-3"><label for="exampleFormControlInput1">账户资产类型</label>
+                                            <div class="custom-control custom-checkbox"> 
+                                                <div class="custom-control custom-checkbox custom-control-inline">
+                                                    <input type="checkbox" class="custom-control-input" id="customCheck3" checked   >
+                                                    <label class="custom-control-label" for="customCheck3">法币交易 </label>
+                                                </div>
+                                                <div class="custom-control custom-checkbox custom-control-inline">
+                                                    <input type="checkbox" class="custom-control-input" id="customCheck4">
+                                                    <label class="custom-control-label" for="customCheck4">合约交易</label>
+                                                </div>
+                                                <div class="custom-control custom-checkbox custom-control-inline">
+                                                    <input type="checkbox" class="custom-control-input" id="customCheck4">
+                                                    <label class="custom-control-label" for="customCheck4">秒交易</label>
+                                                </div> 
+                                                
+                                                <div class="custom-control custom-checkbox custom-control-inline">
+                                                    <input type="checkbox" class="custom-control-input" id="customCheck4">
+                                                    <label class="custom-control-label" for="customCheck4">闪兑交易 </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </div>  
+                                        <div class="form-group">
+                                            <label>币种图片</label>
+                                            <div class="custom-file">
+                                                <input type="file" class="custom-file-input" id="customFile">
+                                                <label class="custom-file-label" for="customFile">Choose file</label>
+                                            </div>            
+                                        </div>
+                                        <div class="form-group">
+                                           <img src=""  /> 
+                                        </div>
+                                        
+
+                                    </form>
+                                </div>
+                                <!-- end card-body-->
+                            </div>
+                            <!-- end card -->
+
+               
+
+                             <div class="card">
+                                <div class="card-body">
+                    
+                                    <h4 class="card-title">秒合约参数</h4>
+                                    <p class="card-subtitle mb-4">Create horizontal forms with the grid by adding the <code>.row</code> class to form groups and using the <code>.col-*-*</code> classes to specify the width of your labels and controls. Be sure to add <code>.col-form-label</code> to your <code>&lt;label&gt;</code>s as well so they’re vertically centered with their associated form controls.</p>
+                                    
+                                    <form class="form-horizontal">
+                                        <div class="form-group row mb-3">
+                                            <label for="inputEmail3" class="col-3 col-form-label">下单数量范围</label>
+                                            <div class="col-9">
+                                                <input type="text" style="width:140px;display: inline;"  class="form-control mb-2" id="inlineFormInput" placeholder="0"> - <input type="text" style="width:140px;display: inline;"  class="form-control mb-2" id="inlineFormInput" placeholder="0">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row mb-3">
+                                            <label for="inputPassword3" class="col-3 col-form-label">最大持仓笔数</label>
+                                            <div class="col-9">
+                                                <input type="text" class="form-control"  style="width:300px;"    id="inputPassword3" placeholder="0">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row mb-3">
+                                            <label for="inputPassword5" class="col-3 col-form-label">保险开关</label>
+                                            <div class="col-9">
+
+                                            </div>
+                                        </div>
+                                    
+                                        <div class="form-group mb-0 justify-content-end row">
+                                            <div class="col-9">                                        
+                                                <button type="submit" class="btn btn-primary waves-effect waves-light"> 添加币种 </button>
+
+                                             </div>
+                                        </div>
+                                    </form>
+                                </div> <!-- end card-body-->
+                            </div> <!-- end card-->
+
+                        </div> <!-- end col -->
+                    
+                        <div class="col-xl-6">
+                             
+                            <div class="card">
+                                <div class="card-body">
+                    
+                                    <h4 class="card-title">提币参数</h4>
+                                     
+                                    <form class="form-horizontal">
+                                        <div class="form-group row mb-3">
+                                            <label for="inputEmail3" class="col-3 col-form-label">提币数量</label>
+                                            <div class="col-9">
+                                                <input type="text" style="width:260px;display: inline;"   class="form-control mb-2" id="inlineFormInput" placeholder="Jane Doe"> - <input type="text" style="width:260px;display: inline;"    class="form-control mb-2" id="inlineFormInput" placeholder="Jane Doe">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row mb-3">
+                                            <label for="inputPassword3" class="col-3 col-form-label">提币费率</label>
+                                            <div class="col-9">
+                                                <input type="text" class="form-control" id="1.00000" >
+                                            </div>
+                                        </div> 
+                                     
+                                    </form>
+                                </div> <!-- end card-body-->
+                            </div> <!-- end card-->
+
+                 
+                            <div class="card">
+                                <div class="card-body">
+                                    <h4 class="card-title">链上参数</h4>
+                                    <p> 新添加币种必须指定正确所属区块链币种 </p>
+
+                                    <form class="form-horizontal">
+                                        <div class="form-group row mb-3">
+                                            <label for="inputEmail3" class="col-3 col-form-label">基于币种</label>
+                                            <div class="col-9">
+                                                <input type="text" style="width:300px;"  class="form-control" id="1.00000" >
+                                            </div>
+                                        </div>
+                                        <div class="form-group row mb-3">
+                                            <label for="inputPassword3" class="col-3 col-form-label">合约地址</label>
+                                            <div class="col-9">
+                                                <input type="text" class="form-control" id="1.00000" >
+                                            </div>
+                                        </div> 
+
+                                        <div class="form-group row mb-3">
+                                            <label for="inputPassword3" class="col-3 col-form-label">发币位数</label>
+                                            <div class="col-9">
+                                                <input type="text" style="width:300px;"  class="form-control" id="1.00000" >
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row mb-3">
+                                            <label for="inputPassword3" class="col-3 col-form-label">链上手续费</label>
+                                            <div class="col-9">
+                                                <input type="text" style="width:300px;"  class="form-control" id="1.00000" >
+                                            </div>
+                                        </div>
+                                        <div class="form-group row mb-3">
+                                            <label for="inputPassword3" class="col-3 col-form-label">安全验证码</label>
+                                            <div class="col-9">
+                                                <input type="text" style="width:300px;"  class="form-control" id="1.00000" >
+                                            </div>
+                                        </div>
+
+
+                                        <div class="form-group row mb-3">
+                                            <label for="inputPassword3" class="col-3 col-form-label">总账号地址</label>
+                                            <div class="col-9">
+
+                                            </div>
+                                        </div>
+ 
+                                    </form>
+                                </div> <!-- end card-body-->
+                            </div> <!-- end card-->
+
+
+                              
+                            
+                        </div> <!-- end col -->
+                    </div>
+                    <!-- end row-->
+                </div> <!-- container-fluid -->
+            </div>
+            <!-- End Page-content -->
+
+            <?php  include("footer.html"); ?>
+
+
+        </div>
+        <!-- end main content-->
+
+    </div>
+    <!-- END layout-wrapper -->
+
+    <!-- Overlay-->
+    <div class="menu-overlay"></div>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/metismenu.min.js"></script>
+    <script src="assets/js/waves.js"></script>
+    <script src="assets/js/simplebar.min.js"></script>
+
+    <!-- App js -->
+    <script src="assets/js/theme.js"></script>
+
+</body>
+
+</html>

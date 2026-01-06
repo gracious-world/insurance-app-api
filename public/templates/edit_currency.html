@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Develop  Lucky Technology  INC. </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
+    <meta content="MyraStudio" name="author" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+
+    <!-- App css -->
+    <link href="/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/theme.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- jQuery  -->
+    <script src="/assets/js/jquery.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Begin page -->
+    <div id="layout-wrapper">
+
+        <!-- ========== Left Sidebar Start ========== -->
+        <div class="vertical-menu">
+
+            <div data-simplebar class="h-100">
+
+                <div class="navbar-brand-box">
+                    <a href="index.php" class="logo">
+                        <img src="/assets/images/logo-dark.png" />
+                    </a>
+                </div>
+
+                <!--- Sidemenu -->
+                <?php  include_once("menu.html"); ?>
+
+                <!-- Sidebar -->
+            </div>
+        </div>
+        <!-- Left Sidebar End -->
+
+        <?php include_once("header.html"); ?>
+ 
+
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="main-content">
+
+            <div class="page-content">
+                <div class="container-fluid">
+
+                    <!-- start page title -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="page-title-box d-flex align-items-center justify-content-between">
+                                <h4 class="mb-0 font-size-18">币种设置</h4>
+
+                                <div class="page-title-right">
+                                    <ol class="breadcrumb m-0">
+                                        <li class="breadcrumb-item"><a href="javascript: void(0);">币种管理</a></li>
+                                        <li class="breadcrumb-item active">币种设置修改</li>
+                                    </ol>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>     
+                    <!-- end page title -->
+
+                    <div class="row">
+                        <div class="col-xl-6">
+                             <div class="card">
+                                <div class="card-body">
+                                    <h4 class="card-title">基础参数 </h4>
+                                    <p class="card-subtitle mb-4">  非必要不要随便修改  </p>
+
+                                    <form>
+                                        <div class="form-group">
+                                            <label for="simpleinput">币种名称</label>
+                                            <input type="text" id="name" name="name" class="form-control" value="<?=$data['name']?>" placeholder="请确保在交易所中该币种名称是惟一的">
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="example-password">排序</label>
+                                            <input type="text" id="sort" class="form-control" name="sort" value="<?=$data['name']?>">
+                                        </div>
+                                                
+                                        <div class="form-group">
+                                            <label for="exampleFormControlInput1">价值</label>
+                                            <input type="text" class="form-control" id="price"  value="<?=$data['price']?>" name='price' placeholder="美元">
+                                        </div> 
+                                        
+                                                
+                                        <div class="form-group">
+                                            <label for="exampleFormControlInput1">折合人民币比例</label>
+                                            <input type="text" class="form-control" id="rmb_relation" name="rmb_relation" value="<?=$data['rmb_relation']?>" >
+                                        </div>
+                                        <div class="form-group">
+                                           
+                                        <div class="mt-3"><label for="exampleFormControlInput1">账户资产类型</label>
+                                            <div class="custom-control custom-checkbox"> 
+                                                <div class="custom-control custom-checkbox custom-control-inline">
+                                                    <input type="checkbox" class="custom-control-input" id="is_legal" <?php if($data['is_legal'] =='1'):?> checked <?php endif;?>   >
+                                                    <label class="custom-control-label" for="is_legal">法币交易 </label>
+                                                </div>
+                                                <div class="custom-control custom-checkbox custom-control-inline">
+                                                    <input type="checkbox" class="custom-control-input" id="is_lever" <?php if($data['is_lever'] =='1'):?> checked <?php endif;?>>
+                                                    <label class="custom-control-label" for="is_lever">合约交易</label>
+                                                </div>
+                                                <div class="custom-control custom-checkbox custom-control-inline">
+                                                    <input type="checkbox" class="custom-control-input" id="is_micro"  <?php if($data['is_micro'] =='1'):?> checked <?php endif;?>>
+                                                    <label class="custom-control-label" for="is_micro">秒交易</label>
+                                                </div> 
+                                                
+                                                <div class="custom-control custom-checkbox custom-control-inline">
+                                                    <input type="checkbox" class="custom-control-input" id="is_match" <?php if($data['is_match'] =='1'):?> checked <?php endif;?>>
+                                                    <label class="custom-control-label" for="is_match">闪兑交易 </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </div>  
+                                        <div class="form-group">
+                                            <label>图标</label>
+                                            <div class="custom-file">
+                                                <input type="file" class="custom-file-input" id="customFile">
+                                                <label class="custom-file-label" for="customFile">Choose file</label>
+                                            </div>            
+                                        </div>
+                                        <div class="form-group">
+                                            <img src='http://www.lcgbit.com<?php echo $data["logo"];?>'  /> 
+                                        </div>
+                                        
+                                        <button type="button" class="btn btn-primary waves-effect waves-light">提交设置</button>
+
+                                    </form>
+                                </div>
+                                <!-- end card-body-->
+                            </div>
+                            <!-- end card -->
+
+               
+
+                             <div class="card">
+                                <div class="card-body">
+                    
+                                    <h4 class="card-title">秒合约参数</h4>
+                                 <!--    <p class="card-subtitle mb-4">Create horizontal forms with the grid by adding the <code>.row</code> class to form groups and using the <code>.col-*-*</code> classes to specify the width of your labels and controls. Be sure to add <code>.col-form-label</code> to your <code>&lt;label&gt;</code>s as well so they’re vertically centered with their associated form controls.</p>
+                                    -->
+                                    <form class="form-horizontal">
+                                        <div class="form-group row mb-3">
+                                            <label for="inputEmail3" class="col-3 col-form-label">下单数量范围</label>
+                                            <div class="col-9">
+                                                <input type="number" value="<?=$data['micro_min']?>" style="width:140px;display: inline;"  class="form-control mb-2" id="micro_min" name='micro_min' placeholder="0"> - <input type="number" value="<?=$data['micro_max']?>" style="width:140px;display: inline;"  class="form-control mb-2" id="micro_max" name="micro_max" placeholder="0">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row mb-3">
+                                            <label for="inputPassword3" class="col-3 col-form-label">最大持仓笔数</label>
+                                            <div class="col-9">
+                                                <input type="number" class="form-control"   name='micro_holdtrade_max' style="width:300px;"  value="<?=$data['micro_holdtrade_max']?>"  id="micro_holdtrade_max" placeholder="0">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row mb-3">
+                                            <label for="inputPassword5" class="col-3 col-form-label">保险开关</label>
+                                            <div class="col-9">
+                                                
+                                                <div class="custom-control custom-radio custom-control-inline">
+                                                    <input type="radio" id="customRadio3" name="insurancable" <?php if($data['insurancable'] =='1'):?> checked <?php endif;?> value="1" class="custom-control-input">
+                                                    <label class="custom-control-label" for="customRadio3">购买保险</label>
+                                                </div>
+                                                <div class="custom-control custom-radio custom-control-inline">
+                                                    <input type="radio" id="customRadio4" name="insurancable"  <?php if($data['insurancable'] =='0'):?> checked <?php endif;?>   value="0" class="custom-control-input">
+                                                    <label class="custom-control-label" for="customRadio4">不购买</label>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    
+                                        <div class="form-group mb-0 justify-content-end row">
+                                            <div class="col-9">
+                                                <button type="button" class="btn btn-info waves-effect waves-light">提交修改</button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div> <!-- end card-body-->
+                            </div> <!-- end card-->
+
+                        </div> <!-- end col -->
+                    
+                        <div class="col-xl-6">
+                             
+                            <div class="card">
+                                <div class="card-body">
+                    
+                                    <h4 class="card-title">提币参数</h4>
+                                     
+                                    <form class="form-horizontal">
+                                        <div class="form-group row mb-3">
+                                            <label for="inputEmail3" class="col-3 col-form-label">提币数量</label>
+                                            <div class="col-9">
+                                                <input type="text" name="min_number" style="width:260px;display: inline;" class="form-control mb-2" id="min_number" value="<?=$data['min_number']?>" placeholder=""> - <input type="text" style="width:260px;display: inline;"    class="form-control mb-2" id="max_number"  name="max_number"  value="<?=$data['max_number']?>" placeholder="">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row mb-3">
+                                            <label for="inputPassword3" class="col-3 col-form-label">提币费率</label>
+                                            <div class="col-9">
+                                                <input type="text" class="form-control" value="<?=$data['rate']?>" name="rate" id="rate">
+                                            </div>
+                                        </div> 
+                                    
+                                        <div class="form-group mb-0 justify-content-end row">
+                                            <div class="col-9">
+                                                <button type="button" class="btn btn-info waves-effect waves-light">提交修改</button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div> <!-- end card-body-->
+                            </div> <!-- end card-->
+
+                 
+                            <div class="card">
+                                <div class="card-body">
+                                    <h4 class="card-title">链上参数</h4>
+                                    <p> 新添加币种必须指定正确所属区块链币种 </p>
+
+                                    <form class="form-horizontal">
+                                        <div class="form-group row mb-3">
+                                            <label for="inputEmail3" class="col-3 col-form-label">基于币种</label>
+                                            <div class="col-9">
+                                                <input type="text" style="width:300px;"  class="form-control" id="type"  name="type" value="<?=$data['type']?>">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row mb-3">
+                                            <label for="inputPassword3" class="col-3 col-form-label">合约地址</label>
+                                            <div class="col-9">
+                                                <input type="text" class="form-control" id="contract_address" name="contract_address" value="<?=$data['contract_address']?>" >
+                                            </div>
+                                        </div> 
+
+                                        <div class="form-group row mb-3">
+                                            <label for="inputPassword3" class="col-3 col-form-label">发币位数</label>
+                                            <div class="col-9">
+                                                <input type="text" style="width:300px;"  class="form-control" id="decimal_scale" name="decimal_scale" value="<?=$data['decimal_scale']?>" >
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row mb-3">
+                                            <label for="inputPassword3" class="col-3 col-form-label">链上手续费</label>
+                                            <div class="col-9">
+                                                <input type="text" style="width:300px;"  class="form-control" id="chain_fee" name="chain_fee" value="<?=$data['chain_fee']?>" >
+                                            </div>
+                                        </div>
+                                        <!-- - 判断是否开通谷歌验证码  -->
+                                        <div class="form-group row mb-3">
+                                            <label for="inputPassword3" class="col-3 col-form-label">谷歌安全验证码</label>
+                                            <div class="col-9">
+                                                <input type="text" style="width:200px;"  class="form-control" id="verificationcode" name="verificationcode" >
+                                            </div>
+                                        </div>
+
+
+                                        <div class="form-group row mb-3">
+                                            <label for="inputPassword3" class="col-3 col-form-label">总账号地址</label>
+                                            <div class="col-9">
+                                                <?php echo $data['contract_address']; ?><BR>
+                                                <?php echo $data['collect_account']; ?>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="form-group mb-0 justify-content-end row">
+                                            <div class="col-9">
+                                                <button type="button" class="btn btn-info waves-effect waves-light">提交修改</button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div> <!-- end card-body-->
+                            </div> <!-- end card-->
+
+
+                              
+                            
+                        </div> <!-- end col -->
+                    </div>
+                    <!-- end row-->
+                </div> <!-- container-fluid -->
+            </div>
+            <!-- End Page-content -->
+
+            <?php  include("footer.html"); ?>
+
+
+        </div>
+        <!-- end main content-->
+
+    </div>
+    <!-- END layout-wrapper -->
+
+    <!-- Overlay-->
+    <div class="menu-overlay"></div>
+
+    
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/metismenu.min.js"></script>
+    <script src="assets/js/waves.js"></script>
+    <script src="assets/js/simplebar.min.js"></script>
+
+    <!-- App js -->
+    <script src="assets/js/theme.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Opatix - Admin & Dashboard Template</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
+    <meta content="MyraStudio" name="author" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+
+    <!-- App css -->
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="assets/css/theme.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- jQuery  -->
+    <script src="/assets/js/jquery.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Begin page -->
+    <div id="m">
+
+        <!-- ========== Left Sidebar Start ========== -->
+        
+        <!-- Left Sidebar End -->
+
+         
+
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="mc">
+
+            <div class="cc" style="    padding-top: 33px;">
+                <div class="container-fluid">
+<!-- start page title -->
+   
+<!-- end page title -->
+
+
+<div class="row">
+    <div class="col-xl-6">
+         <div class="card card-animate">
+            <div class="card-body">
+
+                <h4 class="card-title"><?=$data['account_number']?> 用户详细 </h4>
+                <p class="card-subtitle mb-4"> 邀请码  <?=$data['extension_code']?>   </p>
+
+                <ul class="nav nav-tabs mb-3">
+                    <li class="nav-item">
+                        <a href="#home" data-toggle="tab" aria-expanded="true" class="nav-link active">
+                            <i class="mdi mdi-home-variant d-lg-none d-block"></i>
+                            <span class="d-none d-lg-block">基本资料</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#profile" data-toggle="tab" aria-expanded="false" class="nav-link ">
+                            <i class="mdi mdi-account-circle d-lg-none d-block"></i>
+                            <span class="d-none d-lg-block">账户资料</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#settings" data-toggle="tab" aria-expanded="false" class="nav-link">
+                            <i class="mdi mdi-settings-outline d-lg-none d-block"></i>
+                            <span class="d-none d-lg-block">团队数据</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+                    <div class="tab-pane active" id="home">
+
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped mb-0">
+                                
+                                <tbody>
+                                <tr>
+                                    <th class="text-nowrap" scope="row">用户ID</th>
+                                    <td><?=$data['id']?>     </td> 
+                                </tr> 
+                                <tr>
+                                    <th class="text-nowrap" scope="row">账号</th>
+                                    <td><?=$data['account_number']?></td> 
+                                </tr>
+                                
+                                <tr>
+                                    <th class="text-nowrap" scope="row">上级用户</th>
+                                    <td><?php if($data['parent_id'] >0):?><?php else:?>根用户<?php endif;?> </td> 
+                                </tr>
+                                <tr>
+                                    <th class="text-nowrap" scope="row">状态</th>
+                                    <td><?php if($data['status'] =='1'):?><font color='red'>已锁定</font><?php else:?>正常<?php endif;?></td> 
+                                </tr>
+                                <tr>
+                                    <th class="text-nowrap" scope="row">头像</th>
+                                    <td><img src='<?=$data['head_portrait']?>' /> </td> 
+                                </tr>
+                                <tr>
+                                    <th class="text-nowrap" scope="row">phone</th>
+                                    <td><?=$data['phone']?></td> 
+                                </tr>
+                                <tr>
+                                    <th class="text-nowrap" scope="row">用户等级</th>
+                                    <td><?=$data['level']?></td> 
+                                </tr>
+
+                                <tr>
+                                    <th class="text-nowrap" scope="row">email</th>
+                                    <td><?=$data['email']?></td> 
+                                </tr>
+                                <tr>
+                                    <th class="text-nowrap" scope="row">注册时间</th>
+                                    <td><?=date("Y-m-d H:i:s",$data['time'])?></td> 
+                                </tr>
+                                <tr>
+                                    <th class="text-nowrap" scope="row">实名认证</th>
+                                    <td> <?php if($data['is_realname'] ==1):?> 未实名 <?php else:?> 已实名 <?php endif;?> </td> 
+                                </tr> 
+                                </tbody>
+                            </table>
+                        </div> <!-- end table-responsive-->
+
+                    </div>
+                    <div class="tab-pane show " id="profile">
+
+                    </div>
+                    <div class="tab-pane" id="settings">
+
+                    </div>
+                </div>
+
+            </div> <!-- end card-body-->
+        </div> <!-- end card-->
+    </div> <!-- end col -->
+
+     
+</div>
+<!-- end row-->
+
+ 
+<!-- end row-->
+
+ 
+<!-- end row-->
+
+                </div> <!-- container-fluid -->
+            </div>
+            <!-- End Page-content -->
+ 
+
+        </div>
+        <!-- end main content-->
+
+    </div>
+    <!-- END layout-wrapper -->
+
+    <!-- Overlay-->
+    <div class="menu-overlay"></div>
+
+ 
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/metismenu.min.js"></script>
+    <script src="assets/js/waves.js"></script>
+    <script src="assets/js/simplebar.min.js"></script>
+
+    <!-- App js -->
+    <script src="assets/js/theme.js"></script>
+
+</body>
+
+</html>

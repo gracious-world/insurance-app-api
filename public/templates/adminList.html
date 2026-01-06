@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Opatix - Admin & Dashboard Template</title>
+ 
+
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+
+    <!-- App css -->
+    <link href="/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/theme.min.css" rel="stylesheet" type="text/css" />
+    <style>
+        .viewUserId{
+            cursor: pointer;text-decoration: underline;
+        } 
+        .viewID{
+            cursor: pointer;text-decoration: underline;
+        }
+    </style>
+
+    <!-- jQuery  -->
+    <script src="/assets/js/jquery.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Begin page -->
+    <div id="layout-wrapper">
+
+        <!-- ========== Left Sidebar Start ========== -->
+        <div class="vertical-menu">
+
+            <div data-simplebar class="h-100">
+
+                <div class="navbar-brand-box">
+                    <a href="index.html" class="logo">
+                        <img src="assets/images/logo-dark.png" />
+                    </a>
+                </div>
+
+                <!--- Sidemenu -->
+                <?php  include_once("menu.html"); ?>
+                <!-- Sidebar -->
+            </div>
+        </div>
+        <!-- Left Sidebar End -->
+
+        <?php include_once("header.html"); ?>
+
+
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="main-content">
+
+            <div class="page-content">
+                <div class="container-fluid">
+
+                    <!-- start page title -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="page-title-box d-flex align-items-center justify-content-between">
+                                <h4 class="mb-0 font-size-18">管理员列表</h4>
+
+                                <div class="page-title-right">
+                                    <ol class="breadcrumb m-0">
+                                        <li class="breadcrumb-item"><a href="javascript: void(0);">系统管理</a></li>
+                                        <li class="breadcrumb-item active">管理员列表</li>
+                                    </ol>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>     
+                    <!-- end page title -->
+
+                   
+                    <!-- end row -->
+
+                
+                    <!-- end row -->
+
+                    <div class="row">
+                    
+                        <!-- end col -->
+ 
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+ 
+                                    <form action="/index.php"  method="get" id="f">
+                                        <input type="hidden" name="c" value="transaction" />
+                                        <input type="hidden" name="a" value="lever" /> 
+
+                                        <div class="form-row align-items-center"> 
+ 
+                                            <div class="col-auto">
+                                                 <button type="button" class="btn btn-success  mb-2 waves-effect waves-light" onclick="location.href='index.php?c=pin&a=lever_pin'">新加管理员</button>
+ 
+                                            </div>
+                                        </div>
+                                    </form>
+
+                                    
+                                    <div class="table-responsive">
+                                        <table class="table table-hover mb-0">
+                                            <thead class="thead-light">
+                                                <tr>
+                                                    <th>ID</th>
+                                                    <th>管理员账号</th>
+                                                    <th>在线状态</th>
+                                                    <th>角色 </th>
+                                                    <th>状态</th>
+                                                    <th>日志</th> 
+                                                    <th>操作</th> 
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <?php if($lists):?>
+                                                  <?php foreach($lists as $k =>$v):?> 
+                                                <tr>
+                                                     <td><?php echo $v['id'];?></td>
+                                                     <td><?php echo $v['username'];?></td>
+
+                                                     <td><?php if($sessions[$v['id']]):?>
+                                                        <span class="badge badge-success">在线</span>
+                                                    <?php else:?>
+                                                    <span class="badge badge-soft-secondary">离线</span>
+                                                    <?php endif;?></td>
+
+                                                     <td> <?php echo $roles[$v['role_id']]['name'];?></td>
+                                                     <td>
+                                                        <?php if($v['status'] =='8' ):?>
+                                                        正常
+                                                        <?php elseif($v['status'] =='1' ):?>
+                                                        禁用
+                                                        <?php elseif($v['status'] =='0' ):?>
+                                                        未启用
+                                                        <?php endif;?>
+                                                    </td>
+                                                     <td><a href="/index.php?index.php?c=admins&a=adminLogs&username=<?=$v['username']?>" >  查看日志 </a> </td>
+                                                     <td>
+                                                        
+                                                        <input class="btn btn-warning waves-effect waves-light  btn-sm"  onclick="location.href='/index.php?c=admins&a=edit_admin&id=<?=$v['id']?>'" type="button" value="修改">
+                                                        <button type="button" class="btn btn-dark waves-effect waves-light btn-sm kick" attr="<?=$v['id']?>">踢出</button>
+                                                        <?php if($v['status'] =='8' ):?>
+                                                        <input class="btn btn-outline-danger waves-effect waves-light btn-sm block"   attr="<?=$v['id']?>" type="button" value="禁用">
+
+                                                         
+                                                        <?php else:?>
+                                                        <input class="btn btn-success dropdown-toggle waves-effect waves-light  btn-sm open"   attr="<?=$v['id']?>" type="button" value="启用">
+
+                                                        <?php endif;?>
+                                                           </td>
+                                                </tr> 
+                                                  <?php endforeach;?>
+                                                <?php endif;?>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <!-- end card-body-->
+                            </div>
+                            <!-- end card -->
+                      
+                        </div>     
+                        <!-- end col -->
+                    </div>
+                    <!-- end row -->
+                    <div style="float: right" id="p"> 
+                    
+                </div>
+                   
+                    <!-- end row -->
+
+                 
+
+
+                </div> <!-- container-fluid -->
+            </div>
+            <!-- End Page-content -->
+            <?php include("footer.html");?>
+
+
+        </div>
+        <!-- end main content-->
+
+    </div>
+    <!-- END layout-wrapper -->
+
+    <!-- Overlay-->
+    <div class="menu-overlay"></div>
+
+
+    <script src="/assets/js/bootstrap.bundle.min.js"></script>
+    <script src="/assets/js/metismenu.min.js"></script>
+    <script src="/assets/js/waves.js"></script>
+    <script src="/assets/js/simplebar.min.js"></script>
+    <script src="assets/js/layer/layer.js"></script>
+
+    <!-- App js -->
+    <script src="assets/js/theme.js"></script>
+    <script>
+        $(function () {
+            $(".kick").click(function () {  
+               var id =$(this).attr('attr');
+               $.post("index.php?c=admins&a=kick", { opt: "kick", id: id } );
+               layer.msg('操作成功');
+               setTimeout('location.reload()',1500);
+
+            }); 
+            $(".block").click(function () {  
+               var id =$(this).attr('attr');
+               $.post("index.php?c=admins&a=block", { opt: "block", id: id } );
+               layer.msg('操作成功');
+                 setTimeout('location.reload()',1500);
+
+            });
+            $(".open").click(function () {  
+               var id =$(this).attr('attr');
+               $.post("index.php?c=admins&a=open", { opt: "open", id: id } );
+               layer.msg('操作成功');
+                setTimeout('location.reload()',1500);
+
+            }); 
+        })
+
+    </script>
+</body>
+
+</html>

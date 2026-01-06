@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Opatix - Admin & Dashboard Template</title>
+ 
+
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+
+    <!-- App css -->
+    <link href="/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/theme.min.css" rel="stylesheet" type="text/css" />
+    <style>
+        .viewUserId{
+            cursor: pointer;text-decoration: underline;
+        } 
+        .viewID{
+            cursor: pointer;text-decoration: underline;
+        }
+    </style>
+
+    <!-- jQuery  -->
+    <script src="/assets/js/jquery.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Begin page -->
+    <div id="layout-wrapper">
+
+        <!-- ========== Left Sidebar Start ========== -->
+        <div class="vertical-menu">
+
+            <div data-simplebar class="h-100">
+
+                <div class="navbar-brand-box">
+                    <a href="index.html" class="logo">
+                        <img src="assets/images/logo-dark.png" />
+                    </a>
+                </div>
+
+                <!--- Sidemenu -->
+                <?php  include_once("menu.html"); ?>
+                <!-- Sidebar -->
+            </div>
+        </div>
+        <!-- Left Sidebar End -->
+
+        <?php include_once("header.html"); ?>
+
+
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="main-content">
+
+            <div class="page-content">
+                <div class="container-fluid">
+
+                    <!-- start page title -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="page-title-box d-flex align-items-center justify-content-between">
+                                <h4 class="mb-0 font-size-18">财务管理</h4>
+
+                                <div class="page-title-right">
+                                    <ol class="breadcrumb m-0">
+                                        <li class="breadcrumb-item"><a href="javascript: void(0);">财务管理</a></li>
+                                        <li class="breadcrumb-item active">充值方式</li>
+                                    </ol>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>     
+                    <!-- end page title -->
+
+                   
+                    <!-- end row -->
+
+                
+                    <!-- end row -->
+
+                    <div class="row">
+                    
+                        <!-- end col -->
+ 
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h4 class="card-title">充值方式列表 </h4> 
+ 
+ 
+                                    <div class="table-responsive">
+                                        <table class="table mb-0">
+                                            <thead class="thead-light">
+                                                <tr>
+                                                    <th>#</th>
+                                                    <th>类型</th>
+                                                     <th>remark </th>
+                                                    <th>状态</th>
+                                                    <th>操作</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <?php if($pay_types):?>
+                                                <?php foreach($pay_types as $k =>$v):?>
+                                                <tr>
+                                                    <th scope="row"><?=$v['id']?></th>
+                                                    <td><?=$v['pay_type_name']?></td>
+                                                     <td> <?=$v['remark']?></td>
+                                                    <td>
+                                                        <?php if($v['status'] =='1'):?>
+                                                        <span class="badge badge-success">显示</span>
+                                                        <?php else:?>
+                                                        <span class="badge badge-secondary">不可用</span>
+                                                        <?php  endif;?>
+                                                    </td>
+                                                    <td> 
+                                                        <?php if($v['status'] =='1'):?>
+                                                        <input class="btn btn-danger isnotok   waves-effect waves-light btn-sm"   attr="<?=$v['id']?>"   type="button" value="禁用">
+
+                                                        <?php else:?>
+                                                        <input class="btn btn-success isok waves-effect waves-light  btn-sm"  attr="<?=$v['id']?>" type="button" value="启用"> </td>
+                                                        <?php  endif;?>
+
+                                                </tr> 
+                                                <?php endforeach;?>
+                                                 <?php endif;?>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <!-- end card-body-->
+                            </div>
+                            <!-- end card -->
+                      
+                        </div>     
+                        <!-- end col -->
+                    </div>
+                    <!-- end row -->
+                
+                   
+                    <!-- end row -->
+
+                 
+
+
+                </div> <!-- container-fluid -->
+            </div>
+            <!-- End Page-content -->
+            <?php include("footer.html");?>
+
+
+        </div>
+        <!-- end main content-->
+
+    </div>
+    <!-- END layout-wrapper -->
+
+    <!-- Overlay-->
+    <div class="menu-overlay"></div>
+
+
+    <script src="/assets/js/bootstrap.bundle.min.js"></script>
+    <script src="/assets/js/metismenu.min.js"></script>
+    <script src="/assets/js/waves.js"></script>
+    <script src="/assets/js/simplebar.min.js"></script>
+    <script src="assets/js/layer/layer.js"></script>
+
+    <!-- App js -->
+    <script src="assets/js/theme.js"></script>
+
+    <script>
+        $(function () {
+            $(".isok").click(function () {
+                var id = $(this).attr('attr');
+                //view 
+                //确定
+                layer.confirm('确定启用这个充值方式？', { icon: 3, title: '操作确定' }, function (index) {
+                    $.post("index.php?c=fin&a=optionPayType", { "id":id,'act':'opt','status':'1' },
+                        function (data) {
+                            if(data =='1') {
+                                layer.msg('操作成功');
+                                setTimeout('location.reload()',1500);
+                            }
+                        });
+
+                    layer.close(index);
+
+                });
+       
+            });
+            $(".isnotok").click(function () {
+                var id = $(this).attr('attr');
+                //view 
+                //确定
+                layer.confirm('确定关闭这个充值方式？', { icon: 3, title: '操作确定' }, function (index) {
+                    $.post("index.php?c=fin&a=optionPayType", { "id":id,'act':'opt','status':'0' },
+                        function (data) {
+                            if(data =='1') {
+                                layer.msg('操作成功');
+                                setTimeout('location.reload()',1500);
+                            }
+                        });
+
+                    layer.close(index);
+
+                });
+       
+            });
+            $(".viewUserId").click(function () {
+                var id = $(this).attr('attr');
+                //view 
+                layer.open({
+  type: 2,
+  title: '用户详细',
+  shadeClose: true,
+  shade: false,
+  maxmin: true, //开启最大化最小化按钮
+  area: ['1000px', '600px'],
+  content: 'index.php?c=users&a=viewUser&uid='+id
+});
+            }); 
+            
+ 
+        })
+    </script>
+
+</body>
+
+</html>

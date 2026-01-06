@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Opatix - Admin & Dashboard Template</title>
+ 
+
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+
+    <!-- App css -->
+    <link href="/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/theme.min.css" rel="stylesheet" type="text/css" />
+    <style>
+        .viewUserId{
+            cursor: pointer;text-decoration: underline;
+        } 
+        .viewID{
+            cursor: pointer;text-decoration: underline;
+        }
+    </style>
+    <!-- jQuery  -->
+    <script src="/assets/js/jquery.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Begin page -->
+    <div id="layout-wrapper">
+
+        <!-- ========== Left Sidebar Start ========== -->
+        <div class="vertical-menu">
+
+            <div data-simplebar class="h-100">
+
+                <div class="navbar-brand-box">
+                    <a href="index.html" class="logo">
+                        <img src="assets/images/logo-dark.png" />
+                    </a>
+                </div>
+
+                <!--- Sidemenu -->
+                <?php  include_once("menu.html"); ?>
+                <!-- Sidebar -->
+            </div>
+        </div>
+        <!-- Left Sidebar End -->
+
+        <?php include_once("header.html"); ?>
+
+
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="main-content">
+
+            <div class="page-content">
+                <div class="container-fluid">
+
+                    <!-- start page title -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="page-title-box d-flex align-items-center justify-content-between">
+                                <h4 class="mb-0 font-size-18">用户账变日志</h4>
+
+                                <div class="page-title-right">
+                                    <ol class="breadcrumb m-0">
+                                        <li class="breadcrumb-item"><a href="javascript: void(0);">会员管理</a></li>
+                                        <li class="breadcrumb-item active">用户账变日志</li>
+                                    </ol>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>     
+                    <!-- end page title -->
+
+                   
+                    <!-- end row -->
+
+                
+                    <!-- end row -->
+
+                    <div class="row">
+                    
+                        <!-- end col -->
+ 
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h4 class="card-title">用户账变日志 </h4> 
+
+                                    <form action="/index.php"  method="get" id="f">
+                                        <input type="hidden" name="c" value="users" />
+                                        <input type="hidden" name="a" value="accountChange" /> 
+
+                                        <div class="form-row align-items-center">
+                                            
+
+
+                                            <div class="col-auto">
+                                                <label class="sr-only" for="inlineFormInputGroup">Username</label>
+                                                <div class="input-group mb-2">
+                                                    <div class="input-group-prepend">
+                                                        <div class="input-group-text">用户账号</div>
+                                                    </div>
+                                                    <input type="text" class="form-control" id="username" name="username" placeholder="账号/手机/邮箱">
+                                                </div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <label class="sr-only" for="inlineFormInputGroup">Username</label>
+                                                <div class="input-group mb-2">
+                                                    <div class="input-group-prepend">
+                                                        <div class="input-group-text">类型</div>
+                                                    </div>
+                                                    <select name="type" id="type" class="layui-input">
+                                                        <option value="">所有类型</option>
+                                                                                <option value="1" class="ww">后台调节法币账户余额</option>
+                                                                                <option value="2" class="ww">后台调节法币账户锁定余额</option>
+                                                                                <option value="3" class="ww">后台调节币币账户余额</option>
+                                                                                <option value="4" class="ww">后台调节币币账户锁定余额</option>
+                                                                                <option value="5" class="ww">后台调节杠杆账户余额</option>
+                                                                                <option value="6" class="ww">后台调节杠杆账户锁定余额</option>
+                                                                                <option value="7" class="ww">后台调节秒合约账户余额</option>
+                                                                                <option value="8" class="ww">后台调节秒合约账户锁定余额</option>
+                                                                                <option value="1581" class="ww">法币账户转出至交易账户</option>
+                                                                                <option value="1580" class="ww">交易账户转入至法币账户</option>
+                                                                                <option value="9" class="ww">c2c划转秒合约</option>
+                                                                                <option value="10" class="ww">秒合约划转c2c</option>
+                                                                                <option value="502" class="ww">秒合约平仓结算</option>
+                                                                                <option value="230" class="ww">用户购买保险</option>
+                                                                                <option value="231" class="ww">赔偿用户</option>
+                                                                                <option value="233" class="ww">保险解约，清除受保金额</option>
+                                                                                <option value="234" class="ww">保险解约，赔付用户</option>
+                                                                                <option value="235" class="ww">释放保险交易手续费</option>
+                                                                                <option value="250" class="ww">下级返利</option>
+                                                                                <option value="251" class="ww">用户持险生币</option>
+                                                                                <option value="62" class="ww">用户购买商家法币成功</option>
+                                                                                <option value="63" class="ww">商家购买用户法币成功</option>
+                                                                                <option value="21" class="ww">提交卖出，扣除</option>
+                                                                                <option value="22" class="ww">买入扣除</option>
+                                                                                <option value="33" class="ww">邀请返佣金</option>
+                                                                                <option value="200" class="ww">链上充币</option>
+                                                                          </select>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-auto">
+                                                <label class="sr-only" for="inlineFormInputGroup">Username</label>
+                                                <div class="input-group mb-2">
+                                                    <div class="input-group-prepend">
+                                                        <div class="input-group-text">收/支</div>
+                                                    </div>
+                                                    <select name="sign" id="sign" class="layui-input">
+                                                        <option value="0">不限</option>
+                                                        <option value="1" class="ww">收入</option>
+                                                        <option value="-1" class="ww">支付</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <label class="sr-only" for="inlineFormInputGroup">Username</label>
+                                                <div class="input-group mb-2">
+                                                    <div class="input-group-prepend">
+                                                        <div class="input-group-text">币种类型</div>
+                                                    </div> 
+                                                    <select name="currency_type" id="currency_type" class="layui-input">
+                                                        <option value="">所有</option>
+                                                                               <option value="1" class="ww">BTC</option>
+                                                                               <option value="2" class="ww">ETH</option>
+                                                                               <option value="3" class="ww">USDT</option>
+                                                                               <option value="5" class="ww">XRP</option>
+                                                                               <option value="6" class="ww">LTC</option>
+                                                                               <option value="8" class="ww">EOS</option>
+                                                                               <option value="10" class="ww">BCH</option>
+                                                                               <option value="11" class="ww">ETC</option>
+                                                                               <option value="12" class="ww">TRB</option>
+                                                                               <option value="15" class="ww">SNT</option>
+                                                                               <option value="17" class="ww">NEO</option>
+                                                                               <option value="27" class="ww">DOGE</option>
+                                                                               <option value="28" class="ww">LINK</option>
+                                                                               <option value="40" class="ww">LUS</option>
+                                                                               <option value="41" class="ww">UPI</option>
+                                                                               <option value="45" class="ww">LCG</option>
+                                                                       </select>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="col-auto">
+                                                <label class="sr-only" for="inlineFormInputGroup">Username</label>
+                                                <div class="input-group mb-2">
+                                                     
+                                                    <input type="text" name="start_time" value="<?=$start_time?>" class="form-control"  placeholder="开始时间">-<input  name="end_time"   value="<?=$end_time?>" type="text" class="form-control"  placeholder="">
+                                                </div>
+                                            </div>
+
+                                            <div class="col-auto">
+                                                <button type="submit"    class="btn btn-primary mb-2 waves-effect waves-light">搜索</button>
+ 
+                                            </div>
+                                        </div>
+                                    </form>
+
+                                    
+                                    <div class="table-responsive">
+                                        <table class="table table-hover mb-0">
+                                            <thead class="thead-light">
+                                                <tr>
+                                                    <th>序数ID</th>
+                                                    <th>用户账号（ID）</th>
+                                                    <th>账变前</th>
+                                                    <th>账变量</th>
+                                                    <th>账变后</th>
+                                                    <th>交易信息</th>
+                                                    <th>币种</th> 
+                                                    <th>记录</th> 
+                                                    <th>时间</th> 
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <?php if($lists):?>
+                                                  <?php foreach($lists as $k =>$v):?> 
+                                                <tr>
+                                                    <th scope="row"  > <?=$v['id']?></th>
+                                                    <td class="viewUserId"      attr="<?=$v['user_id']?>"><?=$v['account_number']?>(<?=$v['user_id']?>)</td>
+                                                    <td><?=$v['trade_fee']?></td>
+                                                    <td> <?=$v['value']?> </td>
+                                                    <td>
+                                                         
+                                                    </td>
+                                                    <td>
+                                                     </td>
+                                                    <td>
+                                                     
+                                                    </td>
+                                                    <td><?=$v['origin_price']?></td> 
+                                                    <td><?=date("Y-m-d H:i:s",$v['created_time'])?></td> 
+                                                </tr> 
+                                                  <?php endforeach;?>
+                                                <?php endif;?>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <!-- end card-body-->
+                            </div>
+                            <!-- end card -->
+                      
+                        </div>     
+                        <!-- end col -->
+                    </div>
+                    <!-- end row -->
+                    <div style="float: right" id="p"> 
+                     <?php echo $page;?>
+                </div>
+                   
+                    <!-- end row -->
+
+                 
+
+
+                </div> <!-- container-fluid -->
+            </div>
+            <!-- End Page-content -->
+            <?php include("footer.html");?>
+
+
+        </div>
+        <!-- end main content-->
+
+    </div>
+    <!-- END layout-wrapper -->
+
+    <!-- Overlay-->
+    <div class="menu-overlay"></div>
+
+
+    <script src="/assets/js/bootstrap.bundle.min.js"></script>
+    <script src="/assets/js/metismenu.min.js"></script>
+    <script src="/assets/js/waves.js"></script>
+    <script src="/assets/js/simplebar.min.js"></script>
+    <script src="assets/js/layer/layer.js"></script>
+
+    <!-- App js -->
+    <script src="assets/js/theme.js"></script>
+
+    <script>
+        $(function () {
+            $(".viewID").click(function () {
+                var id = $(this).attr('attr');
+                //view 
+                layer.open({
+  type: 2,
+  title: '交易单详情',
+  shadeClose: true,
+  shade: false,
+  maxmin: true, //开启最大化最小化按钮
+  area: ['893px', '600px'],
+  content: 'index.php?c=transaction&a=viewLever&tid='+id
+});
+            });
+            $(".viewUserId").click(function () {
+                var id = $(this).attr('attr');
+                //view 
+                layer.open({
+  type: 2,
+  title: '用户详细',
+  shadeClose: true,
+  shade: false,
+  maxmin: true, //开启最大化最小化按钮
+  area: ['1000px', '600px'],
+  content: 'index.php?c=users&a=viewUser&uid='+id
+});
+            }); 
+            
+ 
+        })
+    </script>
+
+</body>
+
+</html>

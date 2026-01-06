@@ -1,0 +1,27 @@
+<footer class="footer">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-6">
+                2023 © 开运科技
+            </div>
+            <div class="col-sm-6">
+                <div class="text-sm-right d-none d-sm-block">
+                    Develop Lucky Technology INC.
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+<!-- -- 这里开始，每10秒查询 一次，取得新存通知和提币通知和消息 JQ 取得  -->
+<script>
+    function getNotify() {
+        $.post("/index.php?c=platform&a=getNotify", { "func": "getNameAndTime" },
+            function (data) {
+                console.log(data)
+                if(data.feedback >0 || data.rechange >0 || data.withdraw >0) {
+                    // 有新通知
+                }
+            }, "json");
+    }
+    self.setInterval("getNotify()",10000);
+</script>

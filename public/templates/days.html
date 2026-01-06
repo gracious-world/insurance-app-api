@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Opatix - Admin & Dashboard Template</title>
+ 
+
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+
+    <!-- App css -->
+    <link href="/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/theme.min.css" rel="stylesheet" type="text/css" />
+    <style>
+        .viewUserId{
+            cursor: pointer;text-decoration: underline;
+        } 
+        .viewID{
+            cursor: pointer;text-decoration: underline;
+        }
+        td .title{  font-weight: bold;}
+        td{ text-align: center;}
+    </style>
+
+    <!-- jQuery  -->
+    <script src="/assets/js/jquery.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Begin page -->
+    <div id="layout-wrapper">
+
+        <!-- ========== Left Sidebar Start ========== -->
+        <div class="vertical-menu">
+
+            <div data-simplebar class="h-100">
+
+                <div class="navbar-brand-box">
+                    <a href="index.html" class="logo">
+                        <img src="assets/images/logo-dark.png" />
+                    </a>
+                </div>
+
+                <!--- Sidemenu -->
+                <?php  include_once("menu.html"); ?>
+                <!-- Sidebar -->
+            </div>
+        </div>
+        <!-- Left Sidebar End -->
+
+        <?php include_once("header.html"); ?>
+
+
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="main-content">
+
+            <div class="page-content">
+                <div class="container-fluid">
+
+                    <!-- start page title -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="page-title-box d-flex align-items-center justify-content-between">
+                                <h4 class="mb-0 font-size-18">日报表</h4>
+
+                          
+                                
+                            </div>
+                        </div>
+                    </div>     
+                    <!-- end page title -->
+
+                   
+                    <!-- end row -->
+
+                
+                    <!-- end row -->
+
+                    <div class="row">
+                    
+                        <!-- end col -->
+ 
+                        <div class="col-12">
+                            
+                            <div class="card">
+                                <div class="card-body">
+                                    <h4 class="card-title">
+                                        日报表
+
+                                    </h4>
+                                    <form action="/index.php"  method="get" id="f">
+                                        <input type="hidden" name="c" value="transaction" />
+                                        <input type="hidden" name="a" value="lever" /> 
+
+                                        <div class="form-row align-items-center">
+                                            
+
+                                            <div class="col-auto">
+                                                <label class="sr-only" for="inlineFormInputGroup">Username</label>
+                                                <div class="input-group mb-2">
+                                                    <div class="input-group-prepend">
+                                                      <div class="input-group-text">时间</div>
+                                                    </div>
+                                                    <input type="text" name="start_time" value="<?=$start_time?>" class="form-control"  placeholder="开始时间">
+                                                    <div class="input-group-prepend">
+                                                        <div class="input-group-text">结束时间</div>
+                                                      </div> <input type="text" name="start_time" value="<?=$start_time?>" class="form-control"  placeholder="结束时间">
+                                                </div>
+                                            </div>
+
+                                            <div class="col-auto">
+                                                <button type="submit"    class="btn btn-primary mb-2 waves-effect waves-light">查询 </button>
+
+                                            </div>
+                                        </div>
+                                    </form>
+
+                                    <div class="table-responsive">
+
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <h4 class="card-title"> 盈亏情况</h4>
+
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered mb-0">
+                                                        <thead>
+                                                            <tr>
+                                                                <th> </th>
+                                                                <th  colspan="2">充币情况</th>
+                                                                <th  colspan="2">提币情况</th>
+                                                                <th  colspan="2">注册情况</th>
+                                                                <th  colspan="3">交易情况</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr>
+                                                                <td  class='title' scope="row" align="center">日期</td>
+                                                                <td  class='title'>金额</td>
+                                                                <td  class='title'>次数</td>
+                                                                <td  class='title'>金额</td>
+                                                                <td  class='title'>次数</td>
+                                                                <td  class='title'>新注册</td>
+                                                                <td  class='title'>总会员</td>
+                                                                <td  class='title'>杠杆交易</td>
+                                                                <td  class='title'>币币交易</td>
+                                                                <td  class='title'>秒合约</td> 
+                                                            </tr>
+                                                            <?php if($lists):?>
+                                                               <?php foreach($lists as $k =>$v):?>
+                                                            <tr>
+                                                                <td  ><?=$v['date']?></td>
+                                                                <td> </td>
+                                                                <td> </td>
+                                                                <td> </td>
+                                                                <td> </td>
+                                                                <td> </td>
+                                                                <td> </td>
+                                                                <td> </td>
+                                                                <td> </td>
+                                                                <td> </td> 
+                                                            </tr>
+                                                               <?php endforeach;?>
+                                                            <?php endif;?>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+            
+                                            </div>
+                                            <!-- end card-body-->
+                                        </div>
+
+
+
+                                    </div>
+
+                                </div>
+                                <!-- end card-body-->
+                            </div>
+
+                            <!-- end card -->
+                      
+                        </div>     
+                        <!-- end col -->
+                    </div>
+                    <!-- end row -->
+                
+                   
+                    <!-- end row -->
+
+                 
+
+
+                </div> <!-- container-fluid -->
+            </div>
+            <!-- End Page-content -->
+            <?php include("footer.html");?>
+
+
+        </div>
+        <!-- end main content-->
+
+    </div>
+    <!-- END layout-wrapper -->
+
+    <!-- Overlay-->
+    <div class="menu-overlay"></div>
+
+
+    <script src="/assets/js/bootstrap.bundle.min.js"></script>
+    <script src="/assets/js/metismenu.min.js"></script>
+    <script src="/assets/js/waves.js"></script>
+    <script src="/assets/js/simplebar.min.js"></script>
+    <script src="assets/js/layer/layer.js"></script>
+
+    <!-- App js -->
+    <script src="assets/js/theme.js"></script>
+
+    <script>
+        $(function () { 
+            
+ 
+        })
+    </script>
+
+</body>
+
+</html>

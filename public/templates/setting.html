@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Opatix - Admin & Dashboard Template</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
+    <meta content="MyraStudio" name="author" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+
+    <!-- App css -->
+    <link href="/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/theme.min.css" rel="stylesheet" type="text/css" />
+
+
+    <!-- jQuery  -->
+    <script src="/assets/js/jquery.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Begin page -->
+    <div id="layout-wrapper">
+
+        <!-- ========== Left Sidebar Start ========== -->
+        <div class="vertical-menu">
+
+            <div data-simplebar class="h-100">
+
+                <div class="navbar-brand-box">
+                    <a href="index.html" class="logo">
+                        <img src="assets/images/logo-dark.png" />
+                    </a>
+                </div>
+
+                <!--- Sidemenu -->
+                <?php  include_once("menu.html"); ?>
+                <!-- Sidebar -->
+            </div>
+        </div>
+        <!-- Left Sidebar End -->
+
+        <?php include_once("header.html"); ?>
+
+
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="main-content">
+
+            <div class="page-content">
+                <div class="container-fluid">
+ 
+
+<div class="row">
+              
+    <div class="col-xl-10">
+        <div class="card card-animate">
+           <div class="card-body">
+
+               <h4 class="card-title">系统设置</h4>
+               <p class="card-subtitle mb-4"> </p>
+
+               <ul class="nav nav-tabs mb-3">
+                   <li class="nav-item">
+                       <a href="#home" data-toggle="tab" aria-expanded="true" class="nav-link active">
+                           <i class="mdi mdi-home-variant d-lg-none d-block"></i>
+                           <span class="d-none d-lg-block">基础设置</span>
+                       </a>
+                   </li>
+                   <li class="nav-item">
+                       <a href="#currenys" data-toggle="tab" aria-expanded="true" class="nav-link ">
+                           <i class="mdi mdi-account-circle d-lg-none d-block"></i>
+                           <span class="d-none d-lg-block">自发币设置</span>
+                       </a>
+                   </li>
+                   <li class="nav-item">
+                       <a href="#roots" data-toggle="tab" aria-expanded="false" class="nav-link">
+                           <i class="mdi mdi-settings-outline d-lg-none d-block"></i>
+                           <span class="d-none d-lg-block">自发币机器人参数</span>
+                       </a>
+                   </li>
+                   
+                   <li class="nav-item">
+                    <a href="#settingList" data-toggle="tab" aria-expanded="false" class="nav-link">
+                        <i class="mdi mdi-settings-outline d-lg-none d-block"></i>
+                        <span class="d-none d-lg-block">其它参数</span>
+                    </a>
+                </li>
+
+            </ul>
+
+               <div class="tab-content">
+                   <div class="tab-pane  show active" id="home">
+                        <!-- 表单   -->
+                        <div class="card">
+                            <div class="card-body">
+                
+                                <h4 class="card-title">平台运行基础设置</h4>
+                                <p class="card-subtitle mb-4">   </p>
+                                
+                                <form class="form-horizontal">
+
+                                    <div class="form-group row mb-3">
+                                        <label for="inputPassword3" class="col-3 col-form-label"> App通信密钥</label>
+                                        <div class="col-4">
+                                            <input type="text" class="form-control"  id="app_key"   name='app_key' value="<?=$data['app_key']?>"   >
+                                        </div>
+                                    </div>
+
+
+
+                                    <div class="form-group row mb-3">
+                                        <label for="inputEmail3" class="col-3 col-form-label">客服链接</label>
+                                        <div class="col-9">
+                                            <input type="text" class="form-control" id="kf_url" placeholder="客服链接" value="<?=$data['kf_url']?>">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row mb-3">
+                                        <label for="inputPassword3" class="col-3 col-form-label"> google验证器密钥</label>
+                                        <div class="col-4">
+                                            <input type="text"  readonly class="form-control"  id="google_code"   name='google_code' value="<?=$data['google_code']?>"   >
+                                        </div>
+                                    </div>
+
+
+                                    <div class="form-group row mb-3">
+                                        <label for="inputPassword3" class="col-3 col-form-label">usdt 兑rmb  汇率差 </label>
+                                        <div class="col-4">
+                                            <input type="text" class="form-control" name="<?=$data['USDTRateFee']?>"    id="USDTRateFee"  >
+                                        </div>
+                                    </div>
+                                    <div class="form-group row mb-3">
+                                        <label for="inputPassword5" class="col-3 col-form-label">交易手续费</label>
+                                        <div class="col-4">
+                                           <input type="text" class="form-control" id="change_rate"  value="<?=$data['change_rate']?>"  placeholder="交易手续费" NAME="change_rate">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row mb-3">
+                                        <label for="inputPassword5" class="col-3 col-form-label">杠杆手续费</label>
+                                        <div class="col-4">
+                                           <input type="text" class="form-control" id="lever_fee"     value="<?=$data['lever_fee']?>"  placeholder="杠杆手续费" NAME="lever_fee">
+                                        </div>
+                                    </div>
+
+
+
+
+                                    <div class="form-group row mb-3">
+                                        <label for="inputPassword5" class="col-3 col-form-label">头寸</label>
+                                        <div class="col-4">
+                                           <input type="text" class="form-control" id="lever_position"   placeholder="头寸" value="<?php echo $data['lever_position'];?>" NAME="lever_position">
+                                        </div>
+                                    </div>
+                                    <div class="form-group row mb-3">
+                                        <label for="inputPassword5" class="col-3 col-form-label">点差</label>
+                                        <div class="col-9">
+                                           <input type="text" class="form-control" id="point_number"  value="<?$data['point_number'];?>" style='width:360px' placeholder="点差" NAME="point_number">
+                                        </div>
+                                    </div>
+                                    <div class="form-group row mb-3">
+                                        <label for="inputPassword5" class="col-3 col-form-label">实名认证奖励数量</label>
+                                        <div class="col-9">
+                                           <input type="text" class="form-control" id="real_name_candy" value="<?=$data['real_name_candy']?>"  style='width:360px' placeholder="0" NAME="real_name_candy">
+                                        </div>
+                                    </div>
+                                    <div class="form-group row mb-3">
+                                        <label for="inputEmail3" class="col-3 col-form-label">安卓下载链接</label>
+                                        <div class="col-9">
+                                            <input type="text" class="form-control" id="android_direct" name="android_direct"  value="<?=$data['android_direct']?>" placeholder="安卓下载链接">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row mb-3">
+                                        <label for="inputEmail3" class="col-3 col-form-label">iOS下载链接</label>
+                                        <div class="col-9">
+                                            <input type="text" class="form-control" id="ios_direct"  name="ios_direct" value="<?=$data['ios_direct']?>" placeholder="iOS下载链接">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row mb-3">
+                                        <label for="inputPassword5" class="col-3 col-form-label">发信邮箱账号</label>
+                                        <div class="col-4">
+                                           <input type="text" class="form-control" id="phpMailer_username"  value="<?=$data['phpMailer_username']?>"   NAME="phpMailer_username">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row mb-3">
+                                        <label for="inputPassword5" class="col-3 col-form-label">邮箱验证密钥</label>
+                                        <div class="col-4">
+                                           <input type="text" class="form-control" id="phpMailer_password"  value="<?=$data['phpMailer_password']?>"   NAME="phpMailer_password">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row mb-3">
+                                        <label for="inputPassword5" class="col-3 col-form-label">主机：端口</label>
+                                        <div class="col-4">
+                                           <input type="text" class="form-control" id="email_host"  value="<?php echo $data['phpMailer_port'].':'.$data['phpMailer_host']; ?>" NAME="email_host">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row mb-3">
+                                        <label for="inputPassword5" class="col-3 col-form-label">发件人</label>
+                                        <div class="col-4">
+                                           <input type="text" class="form-control" id="smsBao_username"    value="<?=$data['smsBao_username']?>"  NAME="smsBao_username">
+                                        </div>
+                                    </div>
+
+
+                                    <div class="form-group row mb-3">
+                                        <label for="inputPassword5" class="col-3 col-form-label">杠杆止盈止亏功能</label>
+                                        <div class="col-4">
+                                            <div class="form-group">
+                                                 <select class="form-control" id="exampleFormControlSelect1">
+                                                    <option>开启</option>
+                                                    <option>关闭</option> 
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row mb-3">
+                                        <label for="inputPassword5" class="col-3 col-form-label">杠杆交易委托功能</label>
+                                        <div class="col-4">
+                                            <div class="form-group">
+                                                 <select class="form-control" id="exampleFormControlSelect1">
+                                                    <option>开启</option>
+                                                    <option>关闭</option> 
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row mb-3">
+                                        <label for="inputPassword5" class="col-3 col-form-label">爆仓风险率指标</label>
+                                        <div class="col-4">
+                                            <input type="text" class="form-control" id="real_name_candy"     NAME="real_name_candy">
+
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group mb-0 justify-content-end row">
+                                        <div class="col-9">
+                                            <button type="submit" class="btn btn-info waves-effect waves-light">保存设置</button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div> <!-- end card-body-->
+                        </div> <!-- end card-->
+
+                   </div>
+                   <div class="tab-pane" id="currenys">
+                        <!-- 表单     -->
+                        <div class="card">
+                        <div class="card-body">
+            
+                            <h4 class="card-title">平台自发币设置</h4>
+                            <p class="card-subtitle mb-4">   </p>
+                            
+                            <form class="form-horizontal">
+                                <div class="form-group row mb-3">
+                                    <label for="inputEmail3" class="col-3 col-form-label">平台币名称</label>
+                                    <div class="col-4">
+                                        <input type="text" class="form-control" id="kf_url" placeholder="平台币名称">
+                                    </div>
+                                </div>
+                                <div class="form-group row mb-3">
+                                    <label for="inputEmail3" class="col-3 col-form-label">usd价格</label>
+                                    <div class="col-4">
+                                        <input type="text" class="form-control" id="kf_url" placeholder="">
+                                    </div>
+                                </div> 
+ 
+ 
+                                <div class="form-group row mb-3">
+                                    <label for="inputPassword5" class="col-3 col-form-label">总发行量</label>
+                                    <div class="col-4">
+                                       <input type="text" class="form-control" id="real_name_candy"    placeholder="0" NAME="real_name_candy">
+                                    </div>
+                                </div>
+
+                                <div class="form-group row mb-3">
+                                    <label for="inputEmail3" class="col-3 col-form-label">官网</label>
+                                    <div class="col-9">
+                                        <input type="text" class="form-control" id="kf_url" placeholder="官网">
+                                    </div>
+                                </div>
+
+                                <div class="form-group row mb-3">
+                                    <label for="inputPassword5" class="col-3 col-form-label">项目白皮书</label>
+                                    <div class="col-9">
+                                       <input type="text" class="form-control" id="real_name_candy"    NAME="real_name_candy">
+                                    </div>
+                                </div>
+
+                                <div class="form-group row mb-3">
+                                    <label for="inputPassword5" class="col-3 col-form-label">发售日期</label>
+                                    <div class="col-4">
+                                       <input type="text" class="form-control" id="real_name_candy"     NAME="real_name_candy">
+                                    </div>
+                                </div>
+
+                                <div class="form-group row mb-3">
+                                    <label for="inputPassword5" class="col-3 col-form-label">结束发售日期</label>
+                                    <div class="col-4">
+                                       <input type="text" class="form-control" id="real_name_candy"   NAME="real_name_candy">
+                                    </div>
+                                </div>
+
+                            
+                                <div class="form-group mb-0 justify-content-end row">
+                                    <div class="col-9">
+                                        <button type="submit" class="btn btn-info waves-effect waves-light">保存设置</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div> <!-- end card-body-->
+                    </div>
+                    </div>
+                   <div class="tab-pane" id="roots">
+                        <!-- -- 表单     -->
+                        <div class="card">
+                        <div class="card-body">
+            
+                            <h4 class="card-title">平台机器人</h4>
+                            <p class="card-subtitle mb-4">   </p>
+                            
+                            <form class="form-horizontal">
+                                <div class="form-group row mb-3">
+                                    <label for="inputEmail3" class="col-3 col-form-label">行情数据</label>
+                                    <div class="col-4">
+                                        <div class="form-group">
+                                            <select class="form-control" id="exampleFormControlSelect1">
+                                               <option>币安</option>
+
+                                            </select>
+                                       </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row mb-3">
+                                    <label for="inputEmail3" class="col-3 col-form-label">机器人api 地址</label>
+                                    <div class="col-4">
+                                        <input type="text" class="form-control" id="kf_url" placeholder="" >
+                                    </div>
+                                </div> 
+
+
+                                <div class="form-group row mb-3">
+                                    <label for="inputEmail3" class="col-3 col-form-label">机器人数量</label>
+                                    <div class="col-4">
+                                        <input type="text" class="form-control" id="kf_url" placeholder="" value="100">
+                                    </div>
+                                </div> 
+ 
+ 
+                                <div class="form-group row mb-3">
+                                    <label for="inputPassword5" class="col-3 col-form-label">最短时间间隔</label>
+                                    <div class="col-4">
+                                       <input type="text" class="form-control" id="real_name_candy"  value="5"   placeholder="0" NAME="real_name_candy">
+                                   秒 </div>
+                                    随机在范围内进行交易
+                                </div>
+  
+  
+
+                            
+                                <div class="form-group mb-0 justify-content-end row">
+                                    <div class="col-9">
+                                        <button type="submit" class="btn btn-info waves-effect waves-light">保存设置</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div> <!-- end card-body-->
+                    </div>
+                   </div>
+
+               <div class="tab-pane" id="settingList">
+                        <!-- -- 表单     -->
+                        <div class="card-body">
+                            <h4 class="card-title">其它参数</h4>
+                            <p class="card-subtitle mb-4">  以下参数确保稳定，不开放自行修改.</p>
+                            <div class="table-responsive">
+                                <table class="table table-bordered mb-0">
+                                    <thead>
+                                        <tr>
+                                            
+                                            <th>键</th>
+                                            <th>值</th> 
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <?php if($settings):?>
+                                          <?php foreach($settings as $k =>$v):?>
+                                        <tr>
+                                            
+                                            <td width="50%"><?php echo $k; ?></td>
+                                            <td><?php echo $v; ?></td> 
+                                        </tr> 
+                                          <?php endforeach;?> 
+                                        <?php endif;?>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                   </div>
+
+               </div>
+
+           </div> <!-- end card-body-->
+       </div> <!-- end card-->
+   </div> <!-- end col -->
+
+
+                    </div>
+                </div> <!-- container-fluid -->
+            </div>
+
+
+            
+            <!-- End Page-content -->
+
+            <?php include("footer.html");?>
+
+
+        </div>
+        <!-- end main content-->
+
+    </div>
+    <!-- END layout-wrapper -->
+
+    <!-- Overlay-->
+    <div class="menu-overlay"></div>
+
+
+    <!-- jQuery  -->
+
+    <script src="/assets/js/bootstrap.bundle.min.js"></script>
+    <script src="/assets/js/metismenu.min.js"></script>
+    <script src="/assets/js/waves.js"></script>
+    <script src="/assets/js/simplebar.min.js"></script>
+
+    <!-- Morris Js-->
+    <script src="../plugins/morris-js/morris.min.js"></script>
+    
+    <!-- Raphael Js-->
+    <script src="../plugins/raphael/raphael.min.js"></script>
+
+    <!-- Morris Custom Js-->
+    <script src="assets/pages/morris-chart-demo.js"></script>
+
+
+    <!-- App js -->
+    <script src="assets/js/theme.js"></script>
+
+</body>
+
+</html>

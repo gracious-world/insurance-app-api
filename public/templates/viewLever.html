@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Opatix - Admin & Dashboard Template</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
+    <meta content="MyraStudio" name="author" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+
+    <!-- App css -->
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="assets/css/theme.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- jQuery  -->
+    <script src="/assets/js/jquery.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Begin page -->
+    <div id="layout-wrapper">
+
+        <!-- ========== Left Sidebar Start ========== -->
+     
+        <!-- Left Sidebar End -->
+
+      
+
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="main-content">
+
+            <div class="page-content" style=" padding: calc(0px + 18px) calc(18px / 2) 70px calc(24px / 2);" ">
+                <div class="container-fluid">
+ 
+
+                    
+
+                    <div class="row">
+                        <div class="col-12">
+                             <div class="card ">
+                                <div class="card-body">
+                                    <h4 class="card-title"><?=$data['HashID']?>  交易单详情</h4>
+                            
+
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-striped mb-0">
+                                            
+                                            <tbody>
+                                            <tr>
+                                                <th class="text-nowrap" scope="row">订单ID</th>
+                                                <td><?=$data['HashID']?></td>
+                                                  <td>系统ID</td>
+                                                  <td><?=$data['id']?></td> 
+                                            </tr>
+                                            
+                                            <tr>
+                                                <th class="text-nowrap" scope="row">订单用户</th>
+                                                <td><?=$singleUser['account_number']?></td>
+                                                  <th  class="text-nowrap" scope="row">是否代理商</th>
+                                                  <td><?php if($singleUser['agent_id']=='0'):?>非代理商<?php else:?><font color='red'>代理商</font><?php endif; ?></font></td> 
+                                            </tr>
+
+
+                                            <tr>
+                                                <th class="text-nowrap" scope="row">买卖类型</th>
+                                                <td><?php if($data['type'] =='1'):?>买入<?php else:?>卖出<?php endif;?></td>
+                                                <th   class="text-nowrap" scope="row">交易对</th>
+                                                <td>
+                                                    <?php echo $currencyCate[$data['currency']]['name'];?> ->   <?php echo $currencyCate[$data['legal']]['name'];?>  
+                                                 </td> 
+                                            </tr> 
+                                            <tr>
+                                                <th class="text-nowrap" scope="row">原始价格</th>
+                                                <td><?=$data['origin_price']?></td> 
+                                                <td></td>
+                                                <td></td>
+                                            </tr>
+                                            <tr>
+                                                <th class="text-nowrap" scope="row">开仓价</th>
+                                                <td><?=$data['price']?></td>
+                                                 <th class="text-nowrap" scope="row">当前价</th>
+                                                <td><?=$data['update_price']?></td> 
+                                            </tr>
+                                            
+                                            <tr>
+                                                <th class="text-nowrap" scope="row">止盈价格</th>
+                                                <td><?=$data['target_profit_price']?></td> 
+                                                <th class="text-nowrap" scope="row">止损价格</th>
+                                                <td><?=$data['stop_loss_price']?></td> 
+                                               
+                                            </tr>
+                                            <tr>
+                                                <th class="text-nowrap" scope="row">手数</th>
+                                                <td><?=$data['share']?></td>
+                                                
+                                                <th class="text-nowrap" scope="row">手数换算数量 </th>
+                                                <td><?=$data['number']?></td> 
+                                            </tr>
+                                            <tr>
+                                                <th class="text-nowrap" scope="row">倍数</th>
+                                                <td><?=$data['multiple']?></td>
+                                                
+                                                <th class="text-nowrap" scope="row">当前可用保证金 </th>
+                                                <td><?=$data['origin_caution_money']?></td> 
+                                            </tr>
+                                            <tr>
+                                                <th class="text-nowrap" scope="row">最终盈亏</th>
+                                                <td><?=$data['fact_profits']?></td>
+                                                
+                                                <th class="text-nowrap" scope="row">交易手续费 </th>
+                                                <td><?=$data['trade_fee']?></td> 
+                                            </tr>
+                                            <tr>
+                                                <th class="text-nowrap" scope="row">隔夜费率（百分比） </th>
+                                                <td><?=$data['overnight']*100?> %</td>
+                                                
+                                                <th class="text-nowrap" scope="row">隔夜费金额 </th>
+                                                <td><?=$data['overnight_money']?></td> 
+                                            </tr>
+
+                                            <tr>
+                                                <th class="text-nowrap" scope="row">交易状态 </th>
+                                                <td>
+                                                    <?php if($data['status']=='0'):?>
+                                                    挂单中
+                                                    <?php elseif($data['status']=='1'):?>
+                                                    交易中
+                                                    <?php elseif($data['status']=='2'):?>
+                                                    平仓中
+                                                    <?php elseif($data['status']=='3'):?>
+                                                    <font color="red"> 已平仓</font>
+                                                    <?php elseif($data['status']=='4'):?>
+                                                    已撤单
+                                                    <?php endif;?>
+
+                                                </td>
+                                                
+                                                <th class="text-nowrap" scope="row">结算状态 </th>
+                                                <td>
+                                                    <?php if($data['settled'] =='0') :?>
+                                                    未结算
+                                                    <?php elseif($data['settled'] =='1'):?>
+                                                    <font color="red">已结算</font>
+                                                    <?php endif;?>
+
+                                                </td> 
+                                            </tr>
+                                            <tr>
+                                                <th class="text-nowrap" scope="row">下单时间 </th>
+                                                <td><?php echo date("Y-m-d H:i:s",$data['create_time'])?></td>
+                                                
+                                                <th class="text-nowrap" scope="row">交易时间 </th>
+                                                <td><?php echo date("Y-m-d H:i:s",$data['transaction_time'])?></td>
+                                            </tr>
+
+                                            <tr>
+                                                <th class="text-nowrap" scope="row">平仓时间 </th>
+                                                <td><?php echo date("Y-m-d H:i:s",$data['handle_time'])?></td>
+                                                
+                                                <th class="text-nowrap" scope="row">完成时间 </th>
+                                                <td><?php echo date("Y-m-d H:i:s",$data['complete_time'])?></td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div> <!-- end table-responsive-->
+
+                                </div> <!-- end card-body-->
+                            </div> <!-- end card-->
+                        </div> <!-- end col-->
+                    </div>
+                    <!-- end row -->
+                    
+
+                </div> <!-- container-fluid -->
+            </div>
+            <!-- End Page-content -->
+
+ 
+
+        </div>
+        <!-- end main content-->
+
+    </div>
+    <!-- END layout-wrapper -->
+
+    <!-- Overlay-->
+    <div class="menu-overlay"></div>
+
+ 
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/metismenu.min.js"></script>
+    <script src="assets/js/waves.js"></script>
+    <script src="assets/js/simplebar.min.js"></script>
+
+    <!-- App js -->
+    <script src="assets/js/theme.js"></script>
+
+</body>
+
+</html>

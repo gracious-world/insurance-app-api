@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Develop  Lucky Technology  INC. </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
+    <meta content="MyraStudio" name="author" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+
+    <!-- App css -->
+    <link href="/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/theme.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- jQuery  -->
+    <script src="/assets/js/jquery.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Begin page -->
+    <div id="layout-wrapper">
+
+        <!-- ========== Left Sidebar Start ========== -->
+        <div class="vertical-menu">
+
+            <div data-simplebar class="h-100">
+
+                <div class="navbar-brand-box">
+                    <a href="index.html" class="logo">
+                        <img src="assets/images/logo-dark.png" />
+                    </a>
+                </div>
+
+                <!--- Sidemenu -->
+                <?php  include_once("menu.html"); ?>
+
+                <!-- Sidebar -->
+            </div>
+        </div>
+        <!-- Left Sidebar End -->
+
+        <?php include_once("header.html"); ?>
+ 
+
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="main-content">
+
+            <div class="page-content">
+                <div class="container-fluid">
+
+                    <!-- start page title -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="page-title-box d-flex align-items-center justify-content-between">
+                                <h4 class="mb-0 font-size-18">修改文章</h4>
+
+                                <div class="page-title-right">
+                                    <ol class="breadcrumb m-0">
+                                        <li class="breadcrumb-item"><a href="javascript: void(0);">文章管理</a></li>
+                                        <li class="breadcrumb-item active">修改文章</li>
+                                    </ol>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>     
+                    <!-- end page title -->
+
+                    <div class="row">
+                        <div class="col-xl-10">
+                             <div class="card">
+                                <div class="card-body">
+  
+                                    <form method="post"  name="f" enctype="multipart/form-data" action="index.php?c=platform&a=edit_article">  
+                                        <div class="form-group">
+                                            <label for="simpleinput">文章标题</label>
+                                            <input type="text" id="title" name="title" class="form-control" placeholder="必填" value="<?=$article['title']?>">
+                                        </div>
+                                        <input name="id" value="<?=$article['id']?>" type="hidden" />
+                                        <input name="act" value="post" type="hidden" />
+
+                                        <div class="form-group">
+                                            <label for="example-password">当前语言版本</label>
+                                            <select class="form-control" style="width:30% "> 
+                                                <option value="<?php echo $article['lang'];?>">
+                                                <?php echo $article['lang'];?>
+                                                </option>
+                                            </select>
+                                        </div>
+                                                
+                                        <div class="form-group">
+                                            <label for="example-password">所属分类</label>
+                                            <select class="form-control" name="c_id" style="width:30% "> 
+                                                <?php foreach($article_cate as $k =>$v):?>
+                                                <option value="<?php echo $v['id'];?>" <?php if($v['id'] == $article['c_id']):?> selected <?php  endif; ?>>
+                                                    <?php echo $v['name']; ?>
+                                                </option>
+                                                <?php endforeach;?>
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="example-password">浏览权限</label>
+                                            <select class="form-control" style="width:30% " name="browse_grant"> 
+                                                <option value="0" <?php if($article['browse_grant'] =='0'):?> selected <?php endif;?> > 开放浏览 </option>
+                                                <option value="1" <?php if($article['browse_grant'] =='1'):?> selected <?php endif;?> > 仅限会员 </option>
+                                            </select>
+                                        </div>
+
+
+                                        <div class="form-group">
+                                            <label for="exampleFormControlInput1">作者署名</label>
+                                            <input type="text" name="author" class="form-control" id="author"  style="width:30% "  value="<?=$article['author']?>">
+                                        </div>
+
+
+                                        <div class="form-group">
+                                            <label for="exampleFormControlInput1">排序</label>
+                                            <input type="text" name="sorts" class="form-control" id="sorts"  style="width:30% " value="<?=$article['sorts']?>" placeholder="值越大越在前">
+                                        </div>
+                                        <div class="form-group">
+                                           
+                                        <div class="mt-3"><label for="exampleFormControlInput1">其它属性</label>
+                                            <div class="custom-control custom-checkbox"> 
+                                                <div class="custom-control custom-checkbox custom-control-inline">
+                                                    <input type="checkbox" class="custom-control-input" id="recommend"  name='recommend' value="1" <?php if($article['recommend'] =='1'):?> checked  <?php endif;?> >
+                                                    <label class="custom-control-label" for="recommend">推荐 </label>
+                                                </div>
+                                                <div class="custom-control custom-checkbox custom-control-inline">
+                                                    <input type="checkbox" class="custom-control-input"  id="audit"  value="1" name='audit' <?php if($article['audit'] =='1'):?> checked  <?php endif;?>>
+                                                    <label class="custom-control-label" for="audit">审核</label>
+                                                </div>
+                                                <div class="custom-control custom-checkbox custom-control-inline">
+                                                    <input type="checkbox" class="custom-control-input"   value="1" id="display" name="display" <?php if($article['display'] =='1'):?> checked  <?php endif;?>>
+                                                    <label class="custom-control-label" for="display">展示</label>
+                                                </div> 
+                                                 
+                                            </div>
+                                        </div>
+                                        </div>  
+                                        <div class="form-group">
+                                            <label>封面图</label>
+                                            <div class="custom-file">
+                                                <input type="file" class="custom-file-input" id="cover" name="cover">
+                                                <label class="custom-file-label" for="cover">Choose file</label>
+                                            </div>            
+                                        </div>
+                                        <div class="form-group">
+                                            <label>缩略图</label>
+                                            <div class="custom-file">
+                                                <input type="file" class="custom-file-input" id="thumbnail" name="thumbnail">
+                                                <label class="custom-file-label" for="thumbnail">Choose file</label>
+                                            </div>            
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="exampleFormControlInput1">阅读量</label>
+                                            <input type="text" name="views"  value="<?=$article['views']?>" class="form-control" id="views"  style="width:30% " >
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="exampleFormControlInput1">时间</label>
+                                            <input type="text" name="create_time" class="form-control"  value="<?=date("Y-m-d H:i:s",$article['create_time'])?>"  id="create_time"  style="width:30% "  >
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="exampleFormControlInput1">文章内容</label>
+                                            <script id="container" name="content" type="text/plain">
+                                                <?php echo $article['content'];?>
+                                            </script>
+                                        </div>
+
+                                        <input class="btn btn-danger waves-effect waves-light" type="submit" value="Submit">
+                                        <button type="button" class="btn btn-secondary waves-effect waves-light" onclick="location.href='/index.php?c=platform&a=article'">返回列表</button>
+                                    </form>
+                                </div>
+                                <!-- end card-body-->
+                            </div>
+                            <!-- end card -->
+
+               
+
+                              
+                        </div> <!-- end col -->
+                    
+                       
+                    </div>
+                    <!-- end row-->
+                </div> <!-- container-fluid -->
+            </div>
+            <!-- End Page-content -->
+
+            <?php  include("footer.html"); ?>
+
+
+        </div>
+        <!-- end main content-->
+
+    </div>
+    <!-- END layout-wrapper -->
+
+    <!-- Overlay-->
+    <div class="menu-overlay"></div>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/metismenu.min.js"></script>
+    <script src="assets/js/waves.js"></script>
+    <script src="assets/js/simplebar.min.js"></script>
+
+    <!-- App js -->
+    <script src="assets/js/theme.js"></script>
+    <script type="text/javascript" src="plugins/ueditor/1.4.3/ueditor.config.js"></script>
+    <script type="text/javascript" src="plugins/ueditor/1.4.3/ueditor.all.js"> </script>
+    <script type="text/javascript" src="plugins/ueditor/1.4.3/lang/zh-cn/zh-cn.js"></script>
+    <script type="text/javascript">
+      //  var ue = UE.getEditor('container');
+      $(function(){
+  var ue = UE.getEditor('container',{
+     // initialFrameWidth :800,//设置编辑器宽度
+     initialFrameHeight:400,//设置编辑器高度
+     scaleEnabled:true
+  });
+});
+    </script>
+
+</body>
+
+</html>

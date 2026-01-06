@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Opatix - Admin & Dashboard Template</title>
+ 
+
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+
+    <!-- App css -->
+    <link href="/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/theme.min.css" rel="stylesheet" type="text/css" />
+    <style>
+        .viewUserId{
+            cursor: pointer;text-decoration: underline;
+        } 
+        .viewID{
+            cursor: pointer;text-decoration: underline;
+        }
+    </style>
+
+    <!-- jQuery  -->
+    <script src="/assets/js/jquery.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Begin page -->
+    <div id="layout-wrapper">
+
+        <!-- ========== Left Sidebar Start ========== -->
+        <div class="vertical-menu">
+
+            <div data-simplebar class="h-100">
+
+                <div class="navbar-brand-box">
+                    <a href="index.html" class="logo">
+                        <img src="assets/images/logo-dark.png" />
+                    </a>
+                </div>
+
+                <!--- Sidemenu -->
+                <?php  include_once("menu.html"); ?>
+                <!-- Sidebar -->
+            </div>
+        </div>
+        <!-- Left Sidebar End -->
+
+        <?php include_once("header.html"); ?>
+
+
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="main-content">
+
+            <div class="page-content">
+                <div class="container-fluid">
+
+                    <!-- start page title -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="page-title-box d-flex align-items-center justify-content-between">
+                                <h4 class="mb-0 font-size-18">用户反馈</h4>
+
+                                <div class="page-title-right">
+                                    <ol class="breadcrumb m-0">
+                                        <li class="breadcrumb-item"><a href="javascript: void(0);">平台运营</a></li>
+                                        <li class="breadcrumb-item active">用户反馈</li>
+                                    </ol>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>     
+                    <!-- end page title -->
+
+                   
+                    <!-- end row -->
+
+                
+                    <!-- end row -->
+
+                    <div class="row">
+                    
+                        <!-- end col -->
+ 
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h4 class="card-title">用户反馈列表 </h4> 
+
+                                    <form action="/index.php"  method="get" id="f">
+                                        <input type="hidden" name="c" value="transaction" />
+                                        <input type="hidden" name="a" value="lever" /> 
+
+                                        <div class="form-row align-items-center">
+                                            
+
+
+                                            <div class="col-auto">
+                                                <label class="sr-only" for="inlineFormInputGroup">Username</label>
+                                                <div class="input-group mb-2">
+                                                    <div class="input-group-prepend">
+                                                        <div class="input-group-text">用户账号</div>
+                                                    </div>
+                                                    <input type="text" class="form-control" id="username" name="username"  value="<?=$username?>">
+                                                </div>
+                                            </div>
+                                             
+
+                                             
+                                             
+
+                                            <div class="col-auto">
+                                                <button type="submit"    class="btn btn-primary mb-2 waves-effect waves-light">搜索</button>
+ 
+                                            </div>
+                                        </div>
+                                    </form>
+ 
+                                    <div class="table-responsive">
+                                        <table class="table table-hover mb-0">
+                                            <thead class="thead-light">
+                                                <tr>
+                                                    <th>id</th>
+                                                    <th>用户名  </th>
+                                                    <th>提交内容</th>
+                                                    <th>提交时间</th>
+                                                    <th>是否回复</th>
+                                                    <th>回复时间</th>
+
+                                                    <th>操作</th> 
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <?php if($feedbacks):?>   
+                                                  <?php foreach($feedbacks as $k =>$v):?> 
+                                                <tr>
+                                                    <th scope="row" class="viewID" attr="<?=$v['id']?>"> <?=$v['id']?></th>
+                                                    <td class="viewUserId" attr="<?=$v['user_id']?>"><?=$v['username']?> (<?=$v['user_id']?>) </td>
+                                                    <td><?=$v['content']?></td>
+                                                     <td><?php echo date("Y-m-d H:i:s",$v['create_time']); ?></td> 
+                                                    <td>
+                                                        <?php  if($v['is_reply'] =='0'):?>
+                                                           未回复
+                                                        <?php else: ?>
+                                                           已回复
+                                                        <?php endif;?>
+                                                     </td>
+                                                     <td><?php if($v['reply_time'] >0):?><?php echo date("Y-m-d H:i:s",$v['reply_time']);?><?php endif;?></td>
+                                                    <td>
+                                                        
+                                                        <input class="btn btn-primary waves-effect waves-light btn-sm viewID" attr="<?=$v['id']?>" type="button" value="查看">
+                                                        <input class="btn btn-danger del   waves-effect waves-light btn-sm"  attr="<?=$v['id']?>" type="button" value="删除">
+                                                    </td>
+                                                    </tr> 
+                                                  <?php endforeach;?>
+                                                <?php endif;?>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <!-- end card-body-->
+                            </div>
+                            <!-- end card -->
+                      
+                        </div>     
+                        <!-- end col -->
+                    </div>
+                    <!-- end row -->
+                    <div style="float: right" id="p"> 
+                    <?php echo $page;?>
+                </div>
+                   
+                    <!-- end row -->
+
+                 
+
+
+                </div> <!-- container-fluid -->
+            </div>
+            <!-- End Page-content -->
+            <?php include("footer.html");?>
+
+
+        </div>
+        <!-- end main content-->
+
+    </div>
+    <!-- END layout-wrapper -->
+
+    <!-- Overlay-->
+    <div class="menu-overlay"></div>
+
+
+    <script src="/assets/js/bootstrap.bundle.min.js"></script>
+    <script src="/assets/js/metismenu.min.js"></script>
+    <script src="/assets/js/waves.js"></script>
+    <script src="/assets/js/simplebar.min.js"></script>
+    <script src="assets/js/layer/layer.js"></script>
+
+    <!-- App js -->
+    <script src="assets/js/theme.js"></script>
+
+    <script>
+        $(function () {
+            $(".viewID").click(function () {
+                var id = $(this).attr('attr');
+                //view 
+                layer.open({
+  type: 2,
+  title: '留言详情',
+  shadeClose: true,
+  shade: false,
+  maxmin: true, //开启最大化最小化按钮
+  area: ['893px', '600px'],
+  content: 'index.php?c=platform&a=feedback&tid='+id
+});
+            });
+            $(".viewUserId").click(function () {
+                var id = $(this).attr('attr');
+                //view 
+                layer.open({
+  type: 2,
+  title: '用户详细',
+  shadeClose: true,
+  shade: false,
+  maxmin: true, //开启最大化最小化按钮
+  area: ['1000px', '600px'],
+  content: 'index.php?c=users&a=viewUser&uid='+id
+});
+            }); 
+            $(".del").click(function () {
+                var id = $(this).attr('attr');
+                //确定删除 
+                layer.confirm('确定删除这条记录？', { icon: 3, title: '确认删除' }, function (index) {
+                    $.post("index.php?c=pin&a=del_pin", { "id":id },
+                        function (data) {
+                            if(data =='1') {
+                                layer.msg('操作成功');
+                                setTimeout('location.reload()',1500);
+                            }
+                        });
+
+                    layer.close(index);
+
+                });
+                
+            }); 
+            
+            
+ 
+        })
+    </script>
+
+</body>
+
+</html>

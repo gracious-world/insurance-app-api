@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Develop  Lucky Technology  INC. </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
+    <meta content="MyraStudio" name="author" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+
+    <!-- App css -->
+    <link href="/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/theme.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- jQuery  -->
+    <script src="/assets/js/jquery.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Begin page -->
+    <div id="layout-wrapper">
+
+        <!-- ========== Left Sidebar Start ========== -->
+        <div class="vertical-menu">
+
+            <div data-simplebar class="h-100">
+
+                <div class="navbar-brand-box">
+                    <a href="index.html" class="logo">
+                        <img src="assets/images/logo-dark.png" />
+                    </a>
+                </div>
+
+                <!--- Sidemenu -->
+                <?php  include_once("menu.html"); ?>
+
+                <!-- Sidebar -->
+            </div>
+        </div>
+        <!-- Left Sidebar End -->
+
+        <?php include_once("header.html"); ?>
+ 
+
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="main-content">
+
+            <div class="page-content">
+                <div class="container-fluid">
+
+                    <!-- start page title -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="page-title-box d-flex align-items-center justify-content-between">
+                                <h4 class="mb-0 font-size-18">添加会员</h4>
+
+                                <div class="page-title-right">
+                                    <ol class="breadcrumb m-0">
+                                        <li class="breadcrumb-item"><a href="javascript: void(0);">会员列表</a></li>
+                                        <li class="breadcrumb-item active">添加会员</li>
+                                    </ol>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>     
+                    <!-- end page title -->
+
+                    <div class="row">
+                        <div class="col-xl-8">
+                             <div class="card">
+                                <div class="card-body">
+                                   
+                                    <form>
+                                        <div class="col-auto">
+                                             <div class="input-group mb-2">
+                                                <div class="input-group-prepend">
+                                                    <div class="input-group-text">用户账号*</div>
+                                                </div>
+                                                <input type="text" name="account_number" class="form-control" id="account_number" placeholder="必填" value="<?=$account_number?>" >
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <div class="input-group mb-2">
+                                               <div class="input-group-prepend">
+                                                   <div class="input-group-text">登陆密码*</div>
+                                               </div>
+                                               <input type="password" name="password" class="form-control" id="password" placeholder="必填"   " >
+                                           </div>
+                                       </div>
+
+
+                                       <div class="col-auto">
+                                        <div class="input-group mb-2">
+                                           <div class="input-group-prepend">
+                                               <div class="input-group-text">手机号码*</div>
+                                           </div>
+                                           <input type="text" name="phone" class="form-control" id="phone"    >
+                                       </div>
+                                   </div>
+
+                                   <div class="col-auto">
+                                    <div class="input-group mb-2">
+                                       <div class="input-group-prepend">
+                                           <div class="input-group-text">电子邮箱</div>
+                                       </div>
+                                       <input type="text" name="email" class="form-control" id="email"  value="<?=$account_number?>" >
+                                   </div>
+                               </div>
+                               <div class="col-auto">
+                                <div class="input-group mb-2">
+                                   <div class="input-group-prepend">
+                                       <div class="input-group-text">邀 请 码 </div>
+                                   </div>
+                                   <input type="text" name="extension_code" class="form-control" id="extension_code"   value="<?=$account_number?>" >
+                               </div>
+                           </div>
+
+                           <div class="col-auto">
+                            <label class="sr-only" for="inlineFormInputGroup">Username</label>
+                            <div class="input-group mb-2">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">会员等级</div>
+                                </div>
+                                <select  name="level" class="form-control"  id="level">
+
+                                    <option value="1"  >1</option> 
+                                    <option value="2"  >2</option> 
+                                    <option value="3"  >3</option> 
+                                    <option value="4"  >4</option> 
+                                    <option value="5"  >5</option> 
+                                </select>
+                            </div>
+                        </div>
+
+
+                               <div class="col-auto">
+                                <label class="sr-only" for="inlineFormInputGroup">Username</label>
+                                <div class="input-group mb-2">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text">风控类型</div>
+                                    </div>
+                                    <select  name="risk" class="form-control"  id="risk">
+                                        <option value="0">正常</option>
+                                        <option value="-1"  >亏损</option> 
+                                        <option value="1"  >盈利</option> 
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="col-auto">
+                                <label class="sr-only" for="inlineFormInputGroup">Username</label>
+                                <div class="input-group mb-2">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text">头像（可留空）</div>
+                                    </div> 
+                                    <div class="custom-file">
+                                        <input type="file" class="custom-file-input" id="customFile">
+                                        <label class="custom-file-label" for="customFile">Choose file</label>
+                                    </div>
+                                </div>
+                            </div>
+                                  
+
+                                    </form>
+                                    <div class="form-group mb-0 justify-content-end row">
+                                        <div class="col-9">                                        
+                                            <button type="button" id="submit" class="btn btn-primary waves-effect waves-light"> 添加会员 </button>
+
+                                         </div>
+                                    </div>
+                                </div>
+                                <!-- end card-body-->
+                            </div>
+                            <!-- end card -->
+  
+
+                        </div> <!-- end col -->
+                    
+                         <!-- end col -->
+                    </div>
+                    <!-- end row-->
+                </div> <!-- container-fluid -->
+            </div>
+            <!-- End Page-content -->
+
+            <?php  include("footer.html"); ?>
+
+
+        </div>
+        <!-- end main content-->
+
+    </div>
+    <!-- END layout-wrapper -->
+
+    <!-- Overlay-->
+    <div class="menu-overlay"></div>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/metismenu.min.js"></script>
+    <script src="assets/js/waves.js"></script>
+    <script src="assets/js/simplebar.min.js"></script>
+
+    <script src="assets/js/layer/layer.js"></script>
+
+    <!-- App js -->
+    <script src="assets/js/theme.js"></script>
+    <script>
+        $(function () {
+            $("#submit").click(function () {
+
+                if($("#account_number").val() =='' || $("#password").val() =='') { 
+
+                 layer.alert("账号和密码不能为空",{title:'错误'})
+                 return false;
+
+                }
+            })
+        })
+    </script>
+
+</body>
+
+</html>

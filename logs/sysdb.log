@@ -1,0 +1,54 @@
+2023-03-17 12:26:09 Debug (no xdebug)
+[MYSQL] SELECT * FROM users WHERE  user_id =411 LIMIT 1 执行出错, 错误信息: Unknown column 'user_id' in 'where clause', 错误代码: 1054
+**************END DEBUG(1)**************
+2023-04-24 19:21:10 Debug (no xdebug)
+[MYSQL] SELECT count(*) as counts   FROM users_wallet_out WHERE status=0   and created_at >='2023-04-24 19:21:10'   LIMIT 1 执行出错, 错误信息: Unknown column 'created_at' in 'where clause', 错误代码: 1054
+**************END DEBUG(1)**************
+2023-04-28 14:01:32 Debug (no xdebug)
+[MYSQL] 不能连接数据库, HOST: localhost:3306, USER: lcgbitcom221121, 错误信息: Access denied for user 'lcgbitcom221121'@'localhost' (using password: YES), 错误代码: 1045
+**************END DEBUG(1)**************
+2023-04-28 14:01:33 Debug (no xdebug)
+[MYSQL] SELECT * FROM settings WHERE 1  执行出错, 错误信息: , 错误代码: 
+**************END DEBUG(2)**************
+2023-04-28 14:01:33 Debug (no xdebug)
+[MYSQL] SELECT * FROM sessions WHERE session_id='6g4sc65hk3iurmg1thmjdooh0s'  LIMIT 1 执行出错, 错误信息: , 错误代码: 
+**************END DEBUG(3)**************
+2023-04-28 14:01:33 Debug (no xdebug)
+[MYSQL] insert into sessions(session_id,create_time,client_ip)VALUES('6g4sc65hk3iurmg1thmjdooh0s','2023-04-28 14:01:33','192.168.124.1' ) 执行出错, 错误信息: , 错误代码: 
+**************END DEBUG(4)**************
+2023-04-28 14:01:33 Debug (no xdebug)
+[MYSQL] 不能连接数据库, HOST: localhost:3306, USER: lcgbitcom221121, 错误信息: Access denied for user 'lcgbitcom221121'@'localhost' (using password: YES), 错误代码: 1045
+**************END DEBUG(1)**************
+2023-04-28 14:01:33 Debug (no xdebug)
+[MYSQL] SELECT * FROM sessions WHERE session_id='6g4sc65hk3iurmg1thmjdooh0s'  LIMIT 1 执行出错, 错误信息: , 错误代码: 
+**************END DEBUG(2)**************
+2023-04-28 14:01:33 Debug (no xdebug)
+[MYSQL] insert into sessions(session_id,create_time,client_ip)VALUES('6g4sc65hk3iurmg1thmjdooh0s','2023-04-28 14:01:33','192.168.124.1' ) 执行出错, 错误信息: , 错误代码: 
+**************END DEBUG(3)**************
+2023-05-02 20:51:20 Debug (no xdebug)
+[MYSQL] SELECT * FROM `lever_transaction` WHERE 1   and username ='uiui'  ORDER BY create_time  DESC 执行出错, 错误信息: Unknown column 'username' in 'where clause', 错误代码: 1054
+**************END DEBUG(1)**************
+2023-05-02 20:53:38 Debug (no xdebug)
+[MYSQL] SELECT * FROM `lever_transaction` WHERE 1   and username ='uiui'  ORDER BY create_time  DESC 执行出错, 错误信息: Unknown column 'username' in 'where clause', 错误代码: 1054
+**************END DEBUG(1)**************
+2023-05-02 20:53:41 Debug (no xdebug)
+[MYSQL] SELECT * FROM `lever_transaction` WHERE 1   and HashID='fgdgd'  ORDER BY create_time  DESC 执行出错, 错误信息: Unknown column 'HashID' in 'where clause', 错误代码: 1054
+**************END DEBUG(1)**************
+2023-05-02 20:53:45 Debug (no xdebug)
+[MYSQL] SELECT * FROM `lever_transaction` WHERE 1   and HashID='ggggggg'  ORDER BY create_time  DESC 执行出错, 错误信息: Unknown column 'HashID' in 'where clause', 错误代码: 1054
+**************END DEBUG(1)**************
+2023-05-02 20:54:20 Debug (no xdebug)
+[MYSQL] SELECT * FROM `lever_transaction` WHERE 1   and HashID='ggggggg'  ORDER BY create_time  DESC 执行出错, 错误信息: Unknown column 'HashID' in 'where clause', 错误代码: 1054
+**************END DEBUG(1)**************
+2023-05-02 21:13:39 Debug (no xdebug)
+[MYSQL] SELECT * FROM `lever_transaction` WHERE 1   and HashID='ggggggg'  ORDER BY create_time  DESC 执行出错, 错误信息: Unknown column 'HashID' in 'where clause', 错误代码: 1054
+**************END DEBUG(1)**************
+2023-05-02 21:13:42 Debug (no xdebug)
+[MYSQL] SELECT * FROM `lever_transaction` WHERE 1   and HashID='ggggggg'  and create_time >='kj'  and end_time <='jjjjj'  ORDER BY create_time  DESC 执行出错, 错误信息: Unknown column 'HashID' in 'where clause', 错误代码: 1054
+**************END DEBUG(1)**************
+2023-05-02 21:13:45 Debug (no xdebug)
+[MYSQL] SELECT * FROM `lever_transaction` WHERE 1   and HashID='ggggggg'  and create_time >='kj'  and end_time <='jjjjj'  ORDER BY create_time  DESC 执行出错, 错误信息: Unknown column 'HashID' in 'where clause', 错误代码: 1054
+**************END DEBUG(1)**************
+2023-05-02 21:22:08 Debug (no xdebug)
+[MYSQL] SELECT * FROM lever_transaction WHERE 1  and HashID='undefined'  LIMIT 1 执行出错, 错误信息: Unknown column 'HashID' in 'where clause', 错误代码: 1054
+**************END DEBUG(1)**************
