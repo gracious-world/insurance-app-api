@@ -11,7 +11,7 @@ class casinoService
     /**
      * 外部平台 API 基础 URL
      */
-    const BASE_URL = 'https://m.hhmial.com/';
+    const BASE_URL = 'https://m.69ent.icu/';
 
     /**
      * 通用 POST 请求方法
