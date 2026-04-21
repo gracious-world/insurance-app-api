@@ -32,9 +32,11 @@ class BaseAppController extends BaseApiController
         if (!$token) {
             return null;
         }
-        
+        $tmp = base64_decode($token);
+        $tmp = json_decode($tmp,true);
+        $userId = $tmp['user_id'];
         // 使用用户token的缓存key
-        $key = 'user_token:' . $token;
+        $key = 'user_token:' . $userId;
         
         if ($this->redis instanceof Redis) {
             $userId = $this->redis->get($key);
@@ -72,18 +74,43 @@ class BaseAppController extends BaseApiController
      * 如果未登录，返回错误并终止执行
      */
     protected function requireUserId()
-    {
+    { 
+        $flag = false;
         $token = $this->getBearerToken();
-        if (!$token) {
+
+        if ($token) {
+            //判断redis 是否存在 以防伪造
+            $tmp = base64_decode($token);
+            $tmp = json_decode($tmp,true);
+            $key = 'user_token:' . $tmp['user_id'];
+
+            // 检查 Redis 实例是否存在
+            if (!$this->redis || !($this->redis instanceof Redis)) {
+                $this->appError('系统错误：Redis 未配置', 500);
+                die();
+            }
+
+            if(!$this->redis->get($key)){
+                $flag = false;
+                $this->appError('登录已失效，请重新登录', 401);
+                die();
+            } else {
+                $flag = true;
+                $userId = (int) $tmp['user_id'];
+                
+                // 激活在线状态：设置或更新 Redis 的 online:用户ID，过期时间5分钟（300秒）
+                if ($userId > 0) {
+                    $onlineKey = 'online:' . $userId;
+                    $this->redis->setex($onlineKey, 300, '1');
+                }
+                
+                return $userId;
+            }
+        }  else {
             $this->appError('未登录', 401);
-            return false;
+            die();
         }
-        $userId = $this->getUserIdFromToken();
-        if (!$userId) {
-            $this->appError('登录已失效，请重新登录', 401);
-            return false;
-        }
-        return (int) $userId;
+ 
     }
 
     /**

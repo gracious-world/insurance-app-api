@@ -11,8 +11,7 @@
     define('RUN_ENV', '1'); //develop  ,   ,test  ,product
     define("LOG_PATH", dirname(__FILE__) . '/../logs/');
     define("MAIN_DOMAIN", $_SERVER['HTTP_HOST']);
-
-
+ 
     /*
      * 之所有要先包含 init.php 而不放在Bootstrap.php 里,
      * 因为这样可以根据 ENV 来判断要不要抛出 YAF 本身的前置错误
@@ -24,7 +23,7 @@
 
     $app->getDispatcher()->throwException(FALSE)->setErrorHandler('yofErrorHandler', E_ALL ^ E_NOTICE);
     $app->bootstrap()->run();
-      
+        
  
     // $etime = microtime(true);
     // $total = $etime - $stime;

@@ -5,7 +5,7 @@
      */
     defined('IN_PRJ')or die('No permission resources.');
 
-    class configs
+    class Configs
     {
 
         static public function setSession()
@@ -33,13 +33,13 @@
             if(!empty($data) && $data != false) {
                 return json_decode($data,true);
             }
-            $sql = "SELECT * FROM admin_setting WHERE 1 ";
+            $sql = "SELECT * FROM caipiao_setting WHERE 1 ";
             $result = $GLOBALS['db']->getAll($sql);
             if (!is_array($result)) {
                 $result = [];
             }
             foreach ($result as $k => $v) {
-                $data[$v['key']] = $v['value'];
+                $data[$v['name']] = $v['value'];
             }
             $GLOBALS['redis']->set( $key,json_encode($data));
             return $data;

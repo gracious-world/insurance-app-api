@@ -1,0 +1,437 @@
+<?php
+
+/**
+ * 定时任务程序 - 每5分钟获取游戏记录
+ * 
+ * 功能：
+ * 1. 调用外部API获取游戏订单记录
+ * 2. 将数据插入或更新到 casino_gamerecord 表
+ * 3. 根据 bet_id 判断记录是否存在，存在则更新，不存在则插入
+ * 
+ * 时间范围：
+ * - 当前时间往前推10分钟到往前推5分钟
+ * - 例如：现在是 2026-02-05 00:15:00，则查询 2026-02-05 00:05:00 到 2026-02-05 00:10:00
+ * 
+ * 使用方法：
+ * 在 crontab 中添加（每5分钟执行一次）：
+ * 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /usr/bin/php /path/to/application/console/game_record.php >> /path/to/logs/game_record.log 2>&1
+ */
+
+// 定义常量
+define('IN_PRJ', true);
+
+// 获取项目根目录
+$appPath = dirname(dirname(__DIR__));
+define('APP_PATH', $appPath);
+
+// 加载初始化文件（使用 Yaf 的初始化，可以复用配置和自动加载）
+Yaf_Loader::import(APP_PATH . '/application/init.php');
+
+// 创建 Yaf 应用实例（用于加载配置和 Bootstrap）
+$app = new Yaf_Application(APP_PATH . "/conf/application.ini", 'develop');
+$app->bootstrap(); // 执行 Bootstrap，初始化数据库等
+
+// 确保数据库连接已初始化
+if (!isset($GLOBALS['db'])) {
+    $config = Yaf_Application::app()->getConfig();
+    require_once APP_PATH . '/application/library/mysql.php';
+
+    $dbConfig = [
+        'host' => $config->database->config->m->host,
+        'port' => isset($config->database->config->m->port) ? $config->database->config->m->port : '3306',
+        'user' => $config->database->config->m->user,
+        'pwd' => $config->database->config->m->pwd,
+        'dbname' => $config->database->config->m->dbname
+    ];
+
+    $GLOBALS['db'] = new mysql($dbConfig);
+}
+
+// 加载服务类
+if (!class_exists('casinoService', false)) {
+    require_once APP_PATH . '/application/services/casinoService.php';
+}
+
+// 计算时间范围：当前时间往前推10分钟到往前推5分钟
+$now = time();
+$endTime = $now - 5 * 60; // 往前推5分钟
+$startTime = $now - 10 * 60; // 往前推10分钟
+// $startTime =strtotime('2026-03-01 00:00:00');
+// $endTime =strtotime('2026-03-02 00:10:00');
+$startTimeStr = date('Y-m-d H:i:s', $startTime);
+$endTimeStr = date('Y-m-d H:i:s', $endTime);
+
+echo "[" . date('Y-m-d H:i:s') . "] 开始获取游戏记录，时间范围: {$startTimeStr} 到 {$endTimeStr}\n";
+
+$totalSuccessCount = 0;
+$totalFailCount = 0;
+$totalInsertCount = 0;
+$totalSkipCount = 0; // 已存在跳过的记录数
+
+try {
+    $page = 1;
+    $limit = 500;
+    $hasMore = true;
+
+    // 分页获取数据
+    while ($hasMore) {
+        try {
+            // 构建请求参数（不传platform，让API返回所有平台的数据）
+            $requestData = [
+                'start_time' => $startTimeStr,
+                'end_time' => $endTimeStr,
+                'page' => $page,
+                'limit' => $limit
+            ];
+
+            echo "[" . date('Y-m-d H:i:s') . "] 第 {$page} 页，请求参数: " . json_encode($requestData) . "\n";
+
+            // 调用API获取游戏记录
+            $result = casinoService::postJson('api/bbin/dice/orders', $requestData);
+
+            // 检查响应
+            if (!isset($result['code']) || $result['code'] != 200) {
+                $errorMsg = isset($result['message']) ? $result['message'] : 'API返回错误';
+                echo "[" . date('Y-m-d H:i:s') . "] 第 {$page} 页 API调用失败: {$errorMsg}\n";
+                echo "[" . date('Y-m-d H:i:s') . "] API返回结果: " . json_encode($result) . "\n";
+                $totalFailCount++;
+                break;
+            }
+
+            // 获取数据
+            $data = isset($result['data']['data']) ? $result['data']['data'] : [];
+            $currentPage = isset($result['data']['current_page']) ? $result['data']['current_page'] : $page;
+            $lastPage = isset($result['data']['last_page']) ? $result['data']['last_page'] : 1;
+            $total = isset($result['data']['total']) ? $result['data']['total'] : 0;
+
+            echo "[" . date('Y-m-d H:i:s') . "] 第 {$page} 页，获取到 " . count($data) . " 条记录，共 {$total} 条\n";
+
+            if (empty($data)) {
+                echo "[" . date('Y-m-d H:i:s') . "] 第 {$page} 页没有数据，结束处理\n";
+                $hasMore = false;
+                break;
+            }
+            // print_r($data);
+            // exit;
+            // 处理每条记录
+            foreach ($data as $record) {
+                try {
+                    // 检查 bet_id 是否存在
+                    $betId = isset($record['bet_id']) ? $record['bet_id'] : '';
+                    if (empty($betId)) {
+                        echo "[" . date('Y-m-d H:i:s') . "] 记录缺少 bet_id，跳过: " . json_encode($record) . "\n";
+                        continue;
+                    }
+
+                    // 查询是否已存在
+                    $checkSql = "SELECT id FROM casino_gamerecord WHERE bet_id = '" . $betId  . "' LIMIT 1";
+                    $existing = $GLOBALS['db']->getRow($checkSql);
+
+                    // 如果 bet_id 已存在，跳过不插入
+                    if ($existing) {
+                        $totalSkipCount++;
+                        continue;
+                    }
+
+                    // 从记录中获取platform_type，如果没有则使用默认值
+                    $platformType = isset($record['platform_type']) ? $record['platform_type'] : 'BBIN';
+
+                    // 获取游戏平台的用户名和用户ID
+                    $gameUsername = isset($record['username']) ? $record['username'] : '';
+                    $gameUserId = isset($record['user_id']) ? intval($record['user_id']) : 0;
+
+                    // 通过 username 查找 caipiao_member 表中的 id（平台用户ID）
+                    $platformUserId = 0;
+                    if (!empty($gameUsername)) {
+                        $userSql = "SELECT id FROM caipiao_member WHERE username = '" . $GLOBALS['db']->escape_string($gameUsername) . "' LIMIT 1";
+                        $platformUser = $GLOBALS['db']->getRow($userSql);
+
+
+                        if ($platformUser && isset($platformUser['id'])) {
+                            // 找到平台用户，使用平台用户ID
+                            $platformUserId = intval($platformUser['id']);
+                        } else {
+                            // 未找到平台用户，使用游戏平台的 user_id 加负号标识
+                            if ($gameUserId > 0) {
+                                $platformUserId = -$gameUserId;
+                                echo "[" . date('Y-m-d H:i:s') . "] 未找到用户名为 '{$gameUsername}' 的平台用户，使用游戏平台 user_id: -{$gameUserId}，bet_id: {$betId}\n";
+                            } else {
+                                echo "[" . date('Y-m-d H:i:s') . "] 未找到用户名为 '{$gameUsername}' 的平台用户，且游戏平台 user_id 无效，跳过该记录，bet_id: {$betId}\n";
+                                continue;
+                            }
+                        }
+                    } else {
+                        // 如果 username 为空，使用游戏平台的 user_id 加负号
+                        if ($gameUserId > 0) {
+                            $platformUserId = -$gameUserId;
+                            echo "[" . date('Y-m-d H:i:s') . "] 记录缺少 username，使用游戏平台 user_id: -{$gameUserId}，bet_id: {$betId}\n";
+                        } else {
+                            echo "[" . date('Y-m-d H:i:s') . "] 记录缺少 username 且游戏平台 user_id 无效，跳过该记录，bet_id: {$betId}\n";
+                            continue;
+                        }
+                    }
+
+                    // 准备数据（使用数组格式，方便后续处理）
+                    $recordData = [
+                        'user_id' => $platformUserId, // 平台用户ID（正数）或游戏平台用户ID加负号（负数）
+                        'username' => $gameUsername,
+                        'bet_id' => $betId,
+                        'bet_time' => isset($record['bet_time']) ? $record['bet_time'] : null,
+                        'platform_type' => $platformType,
+                        'game_type' => isset($record['game_type']) ? intval($record['game_type']) : 1,
+                        'game_code' => isset($record['game_code']) ? $record['game_code'] : null,
+                        'bet_amount' => isset($record['bet_amount']) ? floatval($record['bet_amount']) : 0,
+                        'valid_amount' => isset($record['valid_amount']) ? floatval($record['valid_amount']) : 0,
+                        'win_loss' => isset($record['win_loss']) ? floatval($record['win_loss']) : 0,
+                        'is_back' => isset($record['is_back']) ? intval($record['is_back']) : 0,
+                        'status' => isset($record['status']) ? intval($record['status']) : 1,
+                        'created_at' => date('Y-m-d H:i:s'),
+                        'updated_at' => date('Y-m-d H:i:s')
+                    ];
+
+                    // 插入新记录（bet_id 不存在时才执行到这里）
+                    $insertResult = $GLOBALS['db']->insert('casino_gamerecord', $recordData);
+                    if ($insertResult) {
+
+                        //插入新记录时，，做判断
+                        //如果用户有正在进行的订单，，进行判断，是否要扣除保费
+                        $sql = "SELECT *  FROM orders WHERE username = '" . $GLOBALS['db']->escape_string($gameUsername) . "' AND status = 1 LIMIT 1";
+                        $order = $GLOBALS['db']->getRow($sql);
+
+                        if ($order) {
+                            //有正在进行的订单，进行判断，是否要扣除保费 是否合规则 
+                            $sql = "SELECT id, betting1, betting2, betting3, betting4, betting5 FROM products WHERE id = " . intval($order['product_id']) . " AND status = 1 LIMIT 1";
+                            $product = $GLOBALS['db']->getRow($sql);
+
+                            if ($product) {
+                                //产品存在，进行判断，是否要扣除保费 是否合规则 
+                                //再判断在不是在casino_game_deduct 表内，，如果不在，就是第一注，，如果在，就是第二注，，以此类推
+
+                                $sql = "SELECT * FROM casino_game_deduct WHERE username = '" . $GLOBALS['db']->escape_string($gameUsername) . "' AND order_id = " . intval($order['id']) . " AND status = 1 order by create_time desc ";
+                                $deducts = $GLOBALS['db']->getAll($sql);
+
+                                //判断有没有中奖，，如果中奖 有任意1注中奖，则结束本次承保，并返还一半保费，若前4注未中奖，第5注中奖，则不返还保费，若5注均未中奖同样结束本次承保并触发理赔机制，理赔需上传相应套餐下注记录，由后台客服审核查验理赔
+
+                                $cur_number = 0;
+
+                                if (empty($deducts) || count($deducts) <= 0) {
+                                    $cur_number = 1;
+                                } else {
+                                    $deduct = $deducts[0];
+                                    $which_number = intval($deduct['which_number']);
+                                    $cur_number = $which_number + 1;
+                                }
+                                //取得全部保费
+                                $allPrice = 0;
+                                $tmp1 = explode('|', $product['betting1']);
+                                $tmp2 = explode('|', $product['betting2']);
+                                $tmp3 = explode('|', $product['betting3']);
+                                $tmp4 = explode('|', $product['betting4']);
+                                $tmp5 = explode('|', $product['betting5']);
+                                $allPrice = $tmp5[2]; //$tmp1[2] + $tmp2[2] + $tmp3[2] + $tmp4[2] + $tmp5[2];
+
+                                if ($cur_number < 5) {
+                                    // 根据 which_number 确定要判断的 betting 字段
+                                    // which_number = 1 时，判断 betting2（第2注）
+                                    // which_number = 2 时，判断 betting3（第3注）
+                                    // which_number = 3 时，判断 betting4（第4注）
+                                    // which_number = 4 时，判断 betting5（第5注）
+                                    $nextBettingNumber = $which_number + 1;
+                                    $bettingField = 'betting' . $nextBettingNumber;
+
+                                    // 检查产品是否有对应的 betting 字段
+                                    if (isset($product[$bettingField]) && !empty($product[$bettingField])) {
+                                        $tmp_bet = $product[$bettingField];
+                                        $bet = explode(',', $tmp_bet);
+
+                                        // 判断是否 中奖 中奖则结束本次承保，并返还一半保费，若前4注未中奖，第5注中奖，则不返还保费，若5注均未中奖同样结束本次承保并触发理赔机制，理赔需上传相应套餐下注记录，由后台客服审核查验理赔
+                                        if ($record['win_loss'] > 0) {
+                                            //合逻辑，-中奖 - 返还半额保费 
+                                            $refundAmount = $allPrice / 2;
+                                            $log = "[" . date('Y-m-d H:i:s') . "] 第{$nextBettingNumber}注合逻辑，，，，中奖，返还半额保费，bet_id: {$betId}\n";
+                                            file_put_contents('/www/wwwroot/i.kytech.me/logs/crontab/deduct.log', $log, FILE_APPEND);
+
+                                            //扣除保费 用户表 balance 字段 减去 保费 $bet[2] 
+                                            //加入账变表， 类型为 下注扣除保费 
+                                            try {
+                                                // 1. 获取用户信息（包括余额、parentid、proxy等）
+                                                $userSql = "SELECT id, username, balance, parentid, proxy FROM caipiao_member WHERE username = '" . $GLOBALS['db']->escape_string($gameUsername) . "' LIMIT 1";
+                                                $userInfo = $GLOBALS['db']->getRow($userSql);
+
+                                                if ($userInfo && isset($userInfo['id'])) {
+                                                    $userId = intval($userInfo['id']);
+                                                    $deduct_amount = floatval($bet[2]); // 保费金额
+                                                    $currentBalance = floatval($userInfo['balance']);
+
+                                                    // 检查余额是否足够
+
+                                                    // 2. 计算扣除后的余额
+                                                    $amountBefore = $currentBalance;
+                                                    $amountAfter = $currentBalance + $refundAmount;
+
+                                                    // 3. 生成账变单号
+                                                    $trano = date('YmdHis') . $userId . rand(10000, 99999);
+
+                                                    // 4. 插入账变明细表
+                                                    $fuddetailData = array(
+                                                        'trano' => $trano,
+                                                        'uid' => $userId,
+                                                        'username' => $gameUsername,
+                                                        'parentid' => isset($userInfo['parentid']) ? intval($userInfo['parentid']) : 0,
+                                                        'proxy' => isset($userInfo['proxy']) ? $GLOBALS['db']->escape_string($userInfo['proxy']) : '',
+                                                        'type' => 15, // 15 中奖返还保费
+                                                        'typename' => '中奖返还保费',
+                                                        'amount' => $refundAmount,
+                                                        'amountbefor' => $amountBefore,
+                                                        'amountafter' => $amountAfter,
+                                                        'dama' => 0.00,
+                                                        'oddtime' => time(),
+                                                        'remark' => '游戏中奖返还保费（第' . $nextBettingNumber . '注），订单号：' . $order['id'] . '，bet_id：' . $betId,
+                                                        'change' => 1, // 收入 
+                                                        'desc' => '游戏中奖返还保费（第' . $nextBettingNumber . '注），订单号：' . $order['id'] . '，bet_id：' . $betId,
+                                                        'isnb' => 0,
+                                                        'remark1' => '中奖返还保费',
+                                                        'remark2' => '中奖返还保费',
+                                                        'is_recharge' => 0,
+                                                        'is_dama' => 0,
+                                                        'is_upgrade' => 0,
+                                                        'is_withdraw' => 0,
+                                                        'order_id' => intval($order['id']),
+                                                        'product_id' => $order['product_id'],
+                                                    );
+
+                                                    $fuddetailId = $GLOBALS['db']->insert('caipiao_fuddetail', $fuddetailData);
+
+                                                    if ($fuddetailId) {
+                                                        // 5. 增加用户余额
+                                                        $updateSql = "UPDATE caipiao_member SET balance = balance + " . $refundAmount . " WHERE id = " . $userId;
+                                                        $updateResult = $GLOBALS['db']->query($updateSql);
+
+                                                        if ($updateResult) {
+                                                            // 6. 插入扣除记录到 casino_game_deduct 表
+                                                            $deductData = array(
+                                                                'user_id' => $userId,
+                                                                'username' => $gameUsername,
+                                                                'order_id' => intval($order['id']),
+                                                                'bet_id' => $betId,
+                                                                'deduct_amount' => $deduct_amount,
+                                                                'product_id' => $order['product_id'],
+                                                                'which_number' => $nextBettingNumber, // 下一个注数
+                                                                'status' => 1,
+                                                                'bet_amount' => $record['bet_amount'],
+                                                            );
+                                                            $GLOBALS['db']->insert('casino_game_deduct', $deductData);
+
+                                                            $log = "[" . date('Y-m-d H:i:s') . "]  保费成功（第{$nextBettingNumber}注），用户：{$gameUsername}，保费：{$deduct_amount}，bet_id：{$betId}\n";
+                                                            file_put_contents('/www/wwwroot/i.kytech.me/logs/crontab/deduct.log', $log, FILE_APPEND);
+                                                            if ($order['auto_renewal'] == '1') {
+                                                                //自动续保，，，， 
+                                                                $log = "[" . date('Y-m-d H:i:s') . "] 自动续保，，，， 不修改 保费，bet_id: {$betId}\n";
+                                                                file_put_contents('/www/wwwroot/i.kytech.me/logs/crontab/deduct.log', $log, FILE_APPEND);
+                                                                $orderUpdateSql = "UPDATE orders SET status = 0, remark2 = '中奖结束订单，返还一半保费，自动续保' WHERE id = " . intval($order['id']) . " AND status = 1";
+
+                                                                $GLOBALS['db']->query($orderUpdateSql);
+                                                                //同时加入 订单变动表，info 为 '中奖结束订单，返还一半保费，自动续保'
+                                                                $orderChangeHistoryData = array(
+                                                                    'order_id' => intval($order['id']),
+                                                                    'user_id' => $userId,
+                                                                    'username' => $gameUsername,
+                                                                    'info' => '中奖结束订单，返还一半保费，自动续保'
+                                                                );
+                                                                $GLOBALS['db']->insert('order_change_history', $orderChangeHistoryData);
+                                                                $log = "[" . date('Y-m-d H:i:s') . "] 自动续保，，，， 加入订单变动表，info 为 '中奖结束订单，返还一半保费，自动续保'，bet_id: {$betId}\n";
+                                                                file_put_contents('/www/wwwroot/i.kytech.me/logs/crontab/deduct.log', $log, FILE_APPEND);
+                                                            } else {
+                                                                // 将订单状态改为完成（2），结束本次承保
+                                                                $orderUpdateSql = "UPDATE orders SET status = 2, remark2 = '中奖结束订单，返还一半保费' WHERE id = " . intval($order['id']) . " AND status = 1";
+
+                                                                $GLOBALS['db']->query($orderUpdateSql);
+                                                                //同时加入 订单变动表 
+                                                                $orderChangeHistoryData = array(
+                                                                    'order_id' => intval($order['id']),
+                                                                    'user_id' => $userId,
+                                                                    'username' => $gameUsername,
+                                                                    'info' => '中奖结束订单，返还一半保费，订单完结'
+                                                                );
+                                                                $GLOBALS['db']->insert('order_change_history', $orderChangeHistoryData);
+                                                                $log = "[" . date('Y-m-d H:i:s') . "] 中奖结束订单，返还一半保费，加入订单变动表，info 为 '中奖结束订单，返还一半保费'，bet_id: {$betId}\n";
+                                                                file_put_contents('/www/wwwroot/i.kytech.me/logs/crontab/deduct.log', $log, FILE_APPEND);
+                                                            }
+
+
+
+                                                            $log = "[" . date('Y-m-d H:i:s') . "] 中奖返还一半保费成功（第{$nextBettingNumber}注），用户：{$gameUsername}，返还金额：{$refundAmount}，订单号：{$order['id']}，bet_id：{$betId}\n";
+                                                            file_put_contents('/www/wwwroot/i.kytech.me/logs/crontab/deduct.log', $log, FILE_APPEND);
+                                                        } else {
+                                                            $log = "[" . date('Y-m-d H:i:s') . "] 增加用户余额失败，用户：{$gameUsername}，bet_id：{$betId}\n";
+                                                            file_put_contents('/www/wwwroot/i.kytech.me/logs/crontab/deduct.log', $log, FILE_APPEND);
+                                                        }
+                                                    } else {
+                                                        $log = "[" . date('Y-m-d H:i:s') . "] 插入账变记录失败，用户：{$gameUsername}，bet_id：{$betId}\n";
+                                                        file_put_contents('/www/wwwroot/i.kytech.me/logs/crontab/deduct.log', $log, FILE_APPEND);
+                                                    }
+                                                } else {
+                                                    $log = "[" . date('Y-m-d H:i:s') . "] 未找到用户信息，用户名：{$gameUsername}，bet_id：{$betId}\n";
+                                                    file_put_contents('/www/wwwroot/i.kytech.me/logs/crontab/deduct.log', $log, FILE_APPEND);
+                                                }
+                                            } catch (Exception $e) {
+                                                $log = "[" . date('Y-m-d H:i:s') . "] 保费异常：{$e->getMessage()}，bet_id：{$betId}\n";
+                                                file_put_contents('/www/wwwroot/i.kytech.me/logs/crontab/deduct.log', $log, FILE_APPEND);
+                                            }
+                                        } else {
+                                            //不合逻辑，，，， 
+                                            $log = "[" . date('Y-m-d H:i:s') . "] 第{$nextBettingNumber}注不合逻辑，，没有中奖，， 不修改 保费，bet_id: {$betId}\n";
+                                            file_put_contents('/www/wwwroot/i.kytech.me/logs/crontab/deduct.log', $log, FILE_APPEND);
+                                        }
+                                    } else {
+                                        $log = "[" . date('Y-m-d H:i:s') . "] 产品没有配置第{$nextBettingNumber}注（{$bettingField}），跳过，bet_id: {$betId}\n";
+                                        file_put_contents('/www/wwwroot/i.kytech.me/logs/crontab/deduct.log', $log, FILE_APPEND);
+                                    }
+                                } elseif ($cur_number == 5) {
+                                    //超过5注，，，，不扣除保费 完成，不管了
+                                    $log = "[" . date('Y-m-d H:i:s') . "] 超过5注，，，，不扣除保费，bet_id: {$betId}\n";
+                                    file_put_contents('/www/wwwroot/i.kytech.me/logs/crontab/deduct.log', $log, FILE_APPEND);
+                                    // 修改状态为完结 
+                                    $orderUpdateSql = "UPDATE orders SET status = 2, remark2 = '订单完结' WHERE id = " . intval($order['id']) . " AND status = 1";
+                                    $GLOBALS['db']->query($orderUpdateSql);
+                                    $log = "[" . date('Y-m-d H:i:s') . "] 订单完结，bet_id: {$betId}\n";
+                                    file_put_contents('/www/wwwroot/i.kytech.me/logs/crontab/deduct.log', $log, FILE_APPEND);
+                                }
+                            } else {
+                                //写入日志，以后查询
+                                $log = "[" . date('Y-m-d H:i:s') . "] 产品不存在，跳过该记录，bet_id: {$betId}\n";
+                                file_put_contents('product_not_found.log', $log, FILE_APPEND);
+                            }
+                        }
+                        $totalInsertCount++;
+                        $totalSuccessCount++;
+                    } else {
+                        echo "[" . date('Y-m-d H:i:s') . "] 插入记录失败，bet_id: {$betId}\n";
+                        $totalFailCount++;
+                    }
+                } catch (Exception $e) {
+                    echo "[" . date('Y-m-d H:i:s') . "] 处理单条记录失败: " . $e->getMessage() . "\n";
+                    $totalFailCount++;
+                }
+            }
+
+            // 检查是否还有下一页
+            if ($currentPage >= $lastPage) {
+                $hasMore = false;
+            } else {
+                $page++;
+            }
+        } catch (Exception $e) {
+            echo "[" . date('Y-m-d H:i:s') . "] 第 {$page} 页处理失败: " . $e->getMessage() . "\n";
+            $totalFailCount++;
+            $hasMore = false;
+        }
+    }
+
+    echo "[" . date('Y-m-d H:i:s') . "] 处理完成: 成功 {$totalSuccessCount} 条，失败 {$totalFailCount} 条，新增 {$totalInsertCount} 条，跳过 {$totalSkipCount} 条（已存在）\n";
+} catch (Exception $e) {
+    echo "[" . date('Y-m-d H:i:s') . "] 执行出错: " . $e->getMessage() . "\n";
+    exit(1);
+}
+
+exit(0);

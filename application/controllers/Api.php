@@ -5,7 +5,7 @@
  * 当访问 /api/xxx 但路由未匹配时，Yaf 会尝试加载此控制器
  * 此控制器返回 404 错误
  */
-class ApiController extends Yaf_Controller_Abstract
+class Api_IndexController extends Yaf_Controller_Abstract
 {
     /**
      * 默认 action，返回 404

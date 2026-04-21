@@ -2,7 +2,7 @@
 
 /**
  * BaseApiController 统一提供 JSON 输出与 Token 校验
- */ 
+ */
 class BaseApiController extends Yaf_Controller_Abstract
 {
     protected $jsonBody = [];
@@ -11,14 +11,25 @@ class BaseApiController extends Yaf_Controller_Abstract
 
     public function init()
     {
-        Yaf_Dispatcher::getInstance()->disableView();
+        // 先设置 CORS 头（必须在任何输出之前，包括 Yaf 的视图禁用）
         $this->setCorsHeaders();
-        
-        // 处理 OPTIONS 预检请求
+
+        // 处理 OPTIONS 预检请求（必须在设置 CORS 头之后，在任何其他处理之前）
         if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+            // 禁用视图输出
+            Yaf_Dispatcher::getInstance()->disableView();
+            // 设置响应状态码
             http_response_code(200);
+            // 清空所有输出缓冲区，确保只返回头部
+            while (ob_get_level() > 0) {
+                ob_end_clean();
+            }
+            // 直接退出，只返回 CORS 头
             exit(0);
         }
+
+        // 非 OPTIONS 请求才禁用视图
+        Yaf_Dispatcher::getInstance()->disableView();
 
         header('Content-Type: application/json; charset=utf-8');
 
@@ -36,51 +47,24 @@ class BaseApiController extends Yaf_Controller_Abstract
         $GLOBALS['db'] = Yaf_Registry::get('_db');
         $GLOBALS['mc'] = Yaf_Registry::get('_mc');
         $GLOBALS['redis'] = $this->redis;
-        $GLOBALS['configs'] = configs::getConfigs(); 
+        $GLOBALS['configs'] = Configs::getConfigs();
     }
 
     protected function setCorsHeaders(): void
     {
-        // 获取请求来源
-        if (isset($_SERVER['HTTP_ORIGIN'])) {
-            $origin = $_SERVER['HTTP_ORIGIN'];
-        } elseif (isset($_SERVER['HTTP_REFERER'])) {
-            $refererUrl = parse_url($_SERVER['HTTP_REFERER']);
-            $scheme = $refererUrl['scheme'] ?? 'http';
-            $host = $refererUrl['host'] ?? '';
-            $port = isset($refererUrl['port']) ? ':' . $refererUrl['port'] : '';
-            $origin = $scheme . '://' . $host . $port;
-        } else {
-            $origin = '*';
-        }
-        
-        // 允许的来源列表（可以根据需要配置）
-        $allowedOrigins = [
-            'http://localhost:3006',
-            'http://localhost:3000',
-            'http://127.0.0.1:3006',
-            'http://127.0.0.1:3000',
-            'http://c.com',
-            // 可以添加其他允许的域名 
-        ]; 
-        
-        // 如果请求来源在允许列表中，使用该来源；否则使用通配符（开发环境）
-        if ($origin !== '*' && in_array($origin, $allowedOrigins)) {
-            header('Access-Control-Allow-Origin: ' . $origin);
-        } else {
-            // 开发环境使用通配符，生产环境建议明确指定允许的域名
-            header('Access-Control-Allow-Origin: *');
-        }
-        
-        header('Access-Control-Allow-Credentials: true');
-        header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS, PATCH');
-        header('Access-Control-Allow-Headers: Authorization, Content-Type, X-Requested-With, Accept, Origin');
-        header('Access-Control-Max-Age: 86400'); // 预检请求缓存时间（24小时）
-        
-        // 确保头部已发送
-        if (function_exists('header_remove')) {
-            // 移除可能冲突的头部
-            header_remove('X-Powered-By');
+        // 允许所有来源访问
+        header('Access-Control-Allow-Origin: *');
+
+        // 允许所有类型的 HTTP 方法
+        header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
+
+        // 核心：允许客户端发送任何自定义请求头 (PHP 5.5+ 支持 '*')
+        header('Access-Control-Allow-Headers: *');
+        header('Access-Control-Expose-Headers: *');
+
+        // 如果是 OPTIONS 预检请求，直接结束脚本
+        if ($_SERVER['REQUEST_METHOD'] == 'OPTIONS') {
+            exit;
         }
     }
 
@@ -206,6 +190,3 @@ class BaseApiController extends Yaf_Controller_Abstract
         return 'admin_token:' . $token;
     }
 }
-
-
-

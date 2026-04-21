@@ -1,54 +1,127 @@
-2023-03-17 12:26:09 Debug (no xdebug)
-[MYSQL] SELECT * FROM users WHERE  user_id =411 LIMIT 1 执行出错, 错误信息: Unknown column 'user_id' in 'where clause', 错误代码: 1054
+2026-03-03 10:11:25 Debug (no xdebug)
+[MYSQL] UPDATE orders SET status = 2, remark2 = '隔天自动结束订单' WHERE id = 28 执行出错, 错误信息: Unknown column 'remark2' in 'field list', 错误代码: 1054
 **************END DEBUG(1)**************
-2023-04-24 19:21:10 Debug (no xdebug)
-[MYSQL] SELECT count(*) as counts   FROM users_wallet_out WHERE status=0   and created_at >='2023-04-24 19:21:10'   LIMIT 1 执行出错, 错误信息: Unknown column 'created_at' in 'where clause', 错误代码: 1054
+2026-03-04 11:40:11 Debug (no xdebug)
+[MYSQL] select * form orders where user_id = 3 and status = 1 执行出错, 错误信息: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'form orders where user_id = 3 and status = 1' at line 1, 错误代码: 1064
 **************END DEBUG(1)**************
-2023-04-28 14:01:32 Debug (no xdebug)
-[MYSQL] 不能连接数据库, HOST: localhost:3306, USER: lcgbitcom221121, 错误信息: Access denied for user 'lcgbitcom221121'@'localhost' (using password: YES), 错误代码: 1045
+2026-03-04 11:42:03 Debug (no xdebug)
+[MYSQL]  update orders set claims_text = eweweww , claims_img = /uploads/claim_3_1772595536_9693.png where id = 49 and user_id = 3 执行出错, 错误信息: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '/uploads/claim_3_1772595536_9693.png where id = 49 and user_id = 3' at line 1, 错误代码: 1064
 **************END DEBUG(1)**************
-2023-04-28 14:01:33 Debug (no xdebug)
-[MYSQL] SELECT * FROM settings WHERE 1  执行出错, 错误信息: , 错误代码: 
+2026-03-10 04:44:17 Debug (no xdebug)
+[MYSQL] SELECT * FROM caipiao_withdraw WHERE 1  AND uid = 3  ORDER BY created_at DESC LIMIT 0, 100 执行出错, 错误信息: Unknown column 'created_at' in 'order clause', 错误代码: 1054
+**************END DEBUG(1)**************
+2026-03-10 04:47:29 Debug (no xdebug)
+[MYSQL] SELECT * FROM caipiao_withdraw WHERE 1  AND uid = 3  order by created_at desc limit 0, 100 ORDER BY created_at DESC LIMIT 0, 100 执行出错, 错误信息: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'ORDER BY created_at DESC LIMIT 0, 100' at line 1, 错误代码: 1064
+**************END DEBUG(1)**************
+2026-03-10 04:47:42 Debug (no xdebug)
+[MYSQL] SELECT * FROM caipiao_withdraw WHERE 1  AND uid = 3  order by created_at desc limit 0, 100 ORDER BY created_at DESC LIMIT 0, 100 执行出错, 错误信息: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'ORDER BY created_at DESC LIMIT 0, 100' at line 1, 错误代码: 1064
+**************END DEBUG(1)**************
+2026-03-13 14:34:02 Debug (no xdebug)
+[MYSQL] INSERT INTO caipiao_withdraw (`uid`,`username`,`bank_id`,`bankname`,`banknumber`,`accountname`,`bankcode`,`amount`,`fee`,`status`,`remark`,`order_no`,`created_at`,`updated_at`) VALUES ('3','cps1122','27','KDPay','123123123','范冰冰','kdpay','333','0','0','','W2026031314340231981','2026-03-13 14:34:02','2026-03-13 14:34:02') 执行出错, 错误信息: Unknown column 'bank_id' in 'field list', 错误代码: 1054
+**************END DEBUG(1)**************
+2026-03-17 17:02:03 Debug (no xdebug)
+[MYSQL] SELECT id, username, edc_point, parentid, proxy, usergroup, isnb FROM caipiao_member WHERE id = 3 FOR UPDATE LIMIT 1 执行出错, 错误信息: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'LIMIT 1' at line 1, 错误代码: 1064
+**************END DEBUG(1)**************
+2026-03-17 17:02:18 Debug (no xdebug)
+[MYSQL] SELECT id, username, edc_point, parentid, proxy, usergroup, isnb FROM caipiao_member WHERE id = 3 FOR UPDATE LIMIT 1 执行出错, 错误信息: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'LIMIT 1' at line 1, 错误代码: 1064
+**************END DEBUG(1)**************
+2026-03-17 17:03:47 Debug (no xdebug)
+[MYSQL] SELECT id, username, edc_point, parentid, proxy, usergroup, isnb FROM caipiao_member WHERE id = 3 FOR UPDATE LIMIT 1 执行出错, 错误信息: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'LIMIT 1' at line 1, 错误代码: 1064
+**************END DEBUG(1)**************
+2026-03-17 17:06:04 Debug (no xdebug)
+[MYSQL] SELECT id, username, edc_point, parentid, proxy, usergroup, isnb FROM caipiao_member WHERE id = 3 LIMIT 1 FOR UPDATE 执行出错, 错误信息: Unknown column 'usergroup' in 'field list', 错误代码: 1054
+**************END DEBUG(1)**************
+2026-03-24 06:47:31 Debug (no xdebug)
+[MYSQL] SELECT id, user_id, username, product_id, buy_price, price, status
+                         FROM orders
+                         WHERE id = 0 LIMIT 1 FOR UPDATE 执行出错, 错误信息: Unknown column 'price' in 'field list', 错误代码: 1054
+**************END DEBUG(1)**************
+2026-03-24 17:03:53 Debug (no xdebug)
+[MYSQL] SELECT m.parentid,m.parent_tree  f.uid, m.username, f.order_id, f.product_id, SUM(f.amount) as total_amount 
+            FROM caipiao_fuddetail  as f left join caipiao_member as m on f.uid = m.id
+            WHERE f.type = 13 and f.product_id >2 
+            AND f.typename = '担保服务费扣除' 
+            AND f.oddtime >= 1774195200 
+            AND f.oddtime <= 1774281599
+            AND f.order_id > 0
+            GROUP BY f.uid, m.username, f.order_id, f.product_id 执行出错, 错误信息: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '.uid, m.username, f.order_id, f.product_id, SUM(f.amount) as total_amount 
+     ' at line 1, 错误代码: 1064
+**************END DEBUG(1)**************
+2026-03-26 23:58:27 Debug (no xdebug)
+[MYSQL] SELECT m.parentid,m.parent_tree,o.product_id,m.id as user_id FROM `caipiao_member` as m left join orders as o on m.id = o.user_id WHERE m.id IN () 执行出错, 错误信息: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')' at line 1, 错误代码: 1064
+**************END DEBUG(1)**************
+2026-03-28 03:58:50 Debug (no xdebug)
+[MYSQL] SELECT  m.id as user_id,m.username,m.pro_id,m.pro_title,  m.parentid,m.parent_tree,o.product_id   FROM `caipiao_member` as m left join orders as o on m.id = o.user_id WHERE m.id IN () 执行出错, 错误信息: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')' at line 1, 错误代码: 1064
+**************END DEBUG(1)**************
+2026-03-29 01:29:35 Debug (no xdebug)
+[MYSQL] 不能连接数据库, HOST: localhost:3306, USER: root, 错误信息: Unknown database 'flycp_l11_0327', 错误代码: 1049
+**************END DEBUG(1)**************
+2026-03-29 01:29:35 Debug (no xdebug)
+[MYSQL] 不能连接数据库, HOST: localhost:3306, USER: root, 错误信息: Unknown database 'flycp_l11_0327', 错误代码: 1049
 **************END DEBUG(2)**************
-2023-04-28 14:01:33 Debug (no xdebug)
-[MYSQL] SELECT * FROM sessions WHERE session_id='6g4sc65hk3iurmg1thmjdooh0s'  LIMIT 1 执行出错, 错误信息: , 错误代码: 
+2026-03-29 01:29:35 Debug (no xdebug)
+[MYSQL] SELECT * FROM casino_account WHERE status = 0 ORDER BY id ASC LIMIT 100 执行出错, 错误信息: , 错误代码: 
 **************END DEBUG(3)**************
-2023-04-28 14:01:33 Debug (no xdebug)
-[MYSQL] insert into sessions(session_id,create_time,client_ip)VALUES('6g4sc65hk3iurmg1thmjdooh0s','2023-04-28 14:01:33','192.168.124.1' ) 执行出错, 错误信息: , 错误代码: 
-**************END DEBUG(4)**************
-2023-04-28 14:01:33 Debug (no xdebug)
-[MYSQL] 不能连接数据库, HOST: localhost:3306, USER: lcgbitcom221121, 错误信息: Access denied for user 'lcgbitcom221121'@'localhost' (using password: YES), 错误代码: 1045
+2026-03-29 01:30:01 Debug (no xdebug)
+[MYSQL] 不能连接数据库, HOST: localhost:3306, USER: root, 错误信息: Unknown database 'flycp_l11_0327', 错误代码: 1049
 **************END DEBUG(1)**************
-2023-04-28 14:01:33 Debug (no xdebug)
-[MYSQL] SELECT * FROM sessions WHERE session_id='6g4sc65hk3iurmg1thmjdooh0s'  LIMIT 1 执行出错, 错误信息: , 错误代码: 
+2026-03-29 01:30:01 Debug (no xdebug)
+[MYSQL] 不能连接数据库, HOST: localhost:3306, USER: root, 错误信息: Unknown database 'flycp_l11_0327', 错误代码: 1049
 **************END DEBUG(2)**************
-2023-04-28 14:01:33 Debug (no xdebug)
-[MYSQL] insert into sessions(session_id,create_time,client_ip)VALUES('6g4sc65hk3iurmg1thmjdooh0s','2023-04-28 14:01:33','192.168.124.1' ) 执行出错, 错误信息: , 错误代码: 
+2026-03-29 01:30:05 Debug (no xdebug)
+[MYSQL] 不能连接数据库, HOST: localhost:3306, USER: root, 错误信息: Unknown database 'flycp_l11_0327', 错误代码: 1049
+**************END DEBUG(1)**************
+2026-03-29 01:30:05 Debug (no xdebug)
+[MYSQL] 不能连接数据库, HOST: localhost:3306, USER: root, 错误信息: Unknown database 'flycp_l11_0327', 错误代码: 1049
+**************END DEBUG(2)**************
+2026-03-29 01:30:05 Debug (no xdebug)
+[MYSQL] SELECT * FROM casino_account WHERE status = 0 ORDER BY id ASC LIMIT 100 执行出错, 错误信息: , 错误代码: 
 **************END DEBUG(3)**************
-2023-05-02 20:51:20 Debug (no xdebug)
-[MYSQL] SELECT * FROM `lever_transaction` WHERE 1   and username ='uiui'  ORDER BY create_time  DESC 执行出错, 错误信息: Unknown column 'username' in 'where clause', 错误代码: 1054
+2026-03-29 01:30:35 Debug (no xdebug)
+[MYSQL] 不能连接数据库, HOST: localhost:3306, USER: root, 错误信息: Unknown database 'flycp_l11_0327', 错误代码: 1049
 **************END DEBUG(1)**************
-2023-05-02 20:53:38 Debug (no xdebug)
-[MYSQL] SELECT * FROM `lever_transaction` WHERE 1   and username ='uiui'  ORDER BY create_time  DESC 执行出错, 错误信息: Unknown column 'username' in 'where clause', 错误代码: 1054
+2026-03-29 01:30:35 Debug (no xdebug)
+[MYSQL] 不能连接数据库, HOST: localhost:3306, USER: root, 错误信息: Unknown database 'flycp_l11_0327', 错误代码: 1049
+**************END DEBUG(2)**************
+2026-03-29 01:30:35 Debug (no xdebug)
+[MYSQL] SELECT * FROM casino_account WHERE status = 0 ORDER BY id ASC LIMIT 100 执行出错, 错误信息: , 错误代码: 
+**************END DEBUG(3)**************
+2026-03-29 01:31:01 Debug (no xdebug)
+[MYSQL] 不能连接数据库, HOST: localhost:3306, USER: root, 错误信息: Unknown database 'flycp_l11_0327', 错误代码: 1049
 **************END DEBUG(1)**************
-2023-05-02 20:53:41 Debug (no xdebug)
-[MYSQL] SELECT * FROM `lever_transaction` WHERE 1   and HashID='fgdgd'  ORDER BY create_time  DESC 执行出错, 错误信息: Unknown column 'HashID' in 'where clause', 错误代码: 1054
+2026-03-29 01:31:01 Debug (no xdebug)
+[MYSQL] 不能连接数据库, HOST: localhost:3306, USER: root, 错误信息: Unknown database 'flycp_l11_0327', 错误代码: 1049
+**************END DEBUG(2)**************
+2026-03-29 01:31:05 Debug (no xdebug)
+[MYSQL] 不能连接数据库, HOST: localhost:3306, USER: root, 错误信息: Unknown database 'flycp_l11_0327', 错误代码: 1049
 **************END DEBUG(1)**************
-2023-05-02 20:53:45 Debug (no xdebug)
-[MYSQL] SELECT * FROM `lever_transaction` WHERE 1   and HashID='ggggggg'  ORDER BY create_time  DESC 执行出错, 错误信息: Unknown column 'HashID' in 'where clause', 错误代码: 1054
+2026-03-29 01:31:05 Debug (no xdebug)
+[MYSQL] 不能连接数据库, HOST: localhost:3306, USER: root, 错误信息: Unknown database 'flycp_l11_0327', 错误代码: 1049
+**************END DEBUG(2)**************
+2026-03-29 01:31:05 Debug (no xdebug)
+[MYSQL] SELECT * FROM casino_account WHERE status = 0 ORDER BY id ASC LIMIT 100 执行出错, 错误信息: , 错误代码: 
+**************END DEBUG(3)**************
+2026-03-29 14:52:13 Debug (no xdebug)
+[MYSQL] SELECT  m.id as user_id,m.username,m.pro_id,m.pro_title,  m.parentid,m.parent_tree,o.product_id   FROM `caipiao_member` as m left join orders as o on m.id = o.user_id WHERE m.id IN () 执行出错, 错误信息: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')' at line 1, 错误代码: 1064
 **************END DEBUG(1)**************
-2023-05-02 20:54:20 Debug (no xdebug)
-[MYSQL] SELECT * FROM `lever_transaction` WHERE 1   and HashID='ggggggg'  ORDER BY create_time  DESC 执行出错, 错误信息: Unknown column 'HashID' in 'where clause', 错误代码: 1054
+2026-03-29 14:53:39 Debug (no xdebug)
+[MYSQL] SELECT  m.id as user_id,m.username,m.pro_id,m.pro_title,  m.parentid,m.parent_tree,o.product_id   FROM `caipiao_member` as m left join orders as o on m.id = o.user_id WHERE m.id IN () 执行出错, 错误信息: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')' at line 1, 错误代码: 1064
 **************END DEBUG(1)**************
-2023-05-02 21:13:39 Debug (no xdebug)
-[MYSQL] SELECT * FROM `lever_transaction` WHERE 1   and HashID='ggggggg'  ORDER BY create_time  DESC 执行出错, 错误信息: Unknown column 'HashID' in 'where clause', 错误代码: 1054
+2026-03-29 14:54:39 Debug (no xdebug)
+[MYSQL] SELECT  m.id as user_id,m.username,m.pro_id,m.pro_title,  m.parentid,m.parent_tree,o.product_id   FROM `caipiao_member` as m left join orders as o on m.id = o.user_id WHERE m.id IN () 执行出错, 错误信息: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')' at line 1, 错误代码: 1064
 **************END DEBUG(1)**************
-2023-05-02 21:13:42 Debug (no xdebug)
-[MYSQL] SELECT * FROM `lever_transaction` WHERE 1   and HashID='ggggggg'  and create_time >='kj'  and end_time <='jjjjj'  ORDER BY create_time  DESC 执行出错, 错误信息: Unknown column 'HashID' in 'where clause', 错误代码: 1054
+2026-03-30 04:24:56 Debug (no xdebug)
+[MYSQL] SELECT id,parentid,parent_tree,pro_id,pro_title,edc_point,username FROM caipiao_member WHERE id in (Array)  执行出错, 错误信息: Unknown column 'Array' in 'where clause', 错误代码: 1054
 **************END DEBUG(1)**************
-2023-05-02 21:13:45 Debug (no xdebug)
-[MYSQL] SELECT * FROM `lever_transaction` WHERE 1   and HashID='ggggggg'  and create_time >='kj'  and end_time <='jjjjj'  ORDER BY create_time  DESC 执行出错, 错误信息: Unknown column 'HashID' in 'where clause', 错误代码: 1054
+2026-03-30 04:25:35 Debug (no xdebug)
+[MYSQL] SELECT id,parentid,parent_tree,pro_id,pro_title,edc_point,username FROM caipiao_member WHERE id in (Array)  执行出错, 错误信息: Unknown column 'Array' in 'where clause', 错误代码: 1054
 **************END DEBUG(1)**************
-2023-05-02 21:22:08 Debug (no xdebug)
-[MYSQL] SELECT * FROM lever_transaction WHERE 1  and HashID='undefined'  LIMIT 1 执行出错, 错误信息: Unknown column 'HashID' in 'where clause', 错误代码: 1054
+2026-03-30 04:25:54 Debug (no xdebug)
+[MYSQL] SELECT id,parentid,parent_tree,pro_id,pro_title,edc_point,username FROM caipiao_member WHERE id in (Array)  执行出错, 错误信息: Unknown column 'Array' in 'where clause', 错误代码: 1054
+**************END DEBUG(1)**************
+2026-03-30 04:27:41 Debug (no xdebug)
+[MYSQL] SELECT id,parentid,parent_tree,pro_id,pro_title,edc_point,username FROM caipiao_member WHERE id in ()  执行出错, 错误信息: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')' at line 1, 错误代码: 1064
+**************END DEBUG(1)**************
+2026-03-30 04:28:06 Debug (no xdebug)
+[MYSQL] SELECT id,parentid,parent_tree,pro_id,pro_title,edc_point,username FROM caipiao_member WHERE id in ()  执行出错, 错误信息: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')' at line 1, 错误代码: 1064
 **************END DEBUG(1)**************

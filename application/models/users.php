@@ -14,26 +14,34 @@ class users
         if (!$username || !$pwd) {
             return '必填项为空';
         }
-        $sql = "SELECT * FROM plays WHERE     username = '" . $username . "'  ";
+        $sql = "SELECT * FROM caipiao_member WHERE     username = '" . $username . "'  ";
 
         if (!$row = $GLOBALS['db']->getRow($sql)) {
             return '没有这个会员';
         }
-        if ($row['pwd'] != md5($pwd . $GLOBALS['web_config']['encrypt_value'])) {
+        if ($row['password'] != md5($pwd)) {
             return '用户密码不对';
         }
-        if ($row['status'] != '8') {
-            return '会员已禁用';
-        }
+        // if ($row['status'] != '8') {
+        //     return '会员已禁用';
+        // }
         //加入会员日志
         $data = array(
-            "play_id" => $row['user_id'],
+            "play_id" => $row['id'],
             "username" => $row['username'],
             "info" => 'login',
-            "ip" => $_SERVER['REMOTE_ADDR'],
+            "ip" => real_ip(),
             "user_agent" => serialize($_SERVER['HTTP_USER_AGENT'])
         );
         $GLOBALS['db']->insert('users_logs', $data);
+
+        //生成用户token
+       // $token = $this->generateUserToken((int) $row['user_id']);
+        $token = bin2hex(random_bytes(32));
+        $key = 'user_token:' . $token;
+        $GLOBALS['redis']->setex($key, 86400 * 7, $row['user_id']);
+
+        $row['token'] = $token;
         return $row;
     }
 

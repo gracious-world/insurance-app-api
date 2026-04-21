@@ -14,6 +14,51 @@
         exit(0);
     }
 
+    /**
+     * 
+     *  提取 user-agent ,返回浏览器信息 和设备 
+     * @param mixed $str
+     * @param mixed $length
+     * @param mixed $append
+     * @param mixed $htmlspecialchars
+     */
+    function getUserDeviceAndBrowser($userAgent = '') {
+
+        $deviceType = '未知';
+        $browser = '未知';
+    
+        // 1. 设备类型判断
+        if (preg_match('/(android|iphone|ipad|mobile)/i', $userAgent)) {
+            $deviceType = '移动设备';
+        } elseif (preg_match('/Windows/i', $userAgent)) {
+            $deviceType = 'Windows PC';
+        } elseif (preg_match('/Mac/i', $userAgent)) {
+            $deviceType = 'Mac PC';
+        } else {
+            $deviceType = '其他设备';
+        }
+    
+        // 2. 浏览器识别 (优先级从高到低)
+        if (preg_match('/MSIE/i', $userAgent)) {
+            $browser = 'Internet Explorer';
+        } elseif (preg_match('/Trident/i', $userAgent)) { // IE 11
+            $browser = 'Internet Explorer';
+        } elseif (preg_match('/Firefox/i', $userAgent)) {
+            $browser = 'Firefox';
+        } elseif (preg_match('/Chrome/i', $userAgent) && !preg_match('/Edge/i', $userAgent)) {
+            $browser = 'Chrome';
+        } elseif (preg_match('/Edg/i', $userAgent)) { // Edge
+            $browser = 'Edge';
+        } elseif (preg_match('/Safari/i', $userAgent)) {
+            $browser = 'Safari';
+        }
+    
+        return [
+            'userAgent' => $userAgent,
+            'device' => $deviceType,
+            'browser' => $browser
+        ];
+    }
     function subScreenStr($str, $length, $append = true, $htmlspecialchars = true)
     {
         if ($length === 0 || isset($str[$length]) === false) {
